@@ -1,5 +1,6 @@
 /** トップページの更新履歴。新しいものを上に足す */
 export const updates: { date: string; text: string; href?: string; isNew?: boolean }[] = [
+  { date: '2026/12/23', text: 'ヤミギツネを酒場に出すコードに、ヒノマルとフウセツが部隊にいると出る版を追加しました。', href: '/guide/cheats', isNew: true },
   { date: '2026/12/23', text: '「クラスチェンジアイテムについて」のページを追加しました。', href: '/guide/class-change', isNew: true },
   { date: '2026/12/23', text: '「ヤミギツネについて」のページを追加しました。', href: '/guide/yamigitsune', isNew: true },
   { date: '2026/12/22', text: '敵の強い攻撃にどれだけ耐えられるかを全ユニットで測り、結果を掲載しました。', href: '/guide/durability-data', isNew: true },
