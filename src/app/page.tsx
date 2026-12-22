@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { PixelIcon, type IconName } from '@/components/PixelIcon'
 import { Search } from '@/components/Search'
 import { Attrs, Section } from '@/components/ui'
 import { guides, items, maps, spells, units } from '@/lib/data'
@@ -8,16 +7,16 @@ import { updates } from '@/lib/updates'
 
 export const metadata = pageMeta('/', 'ダンジョンセイバー攻略データベース｜全ユニット・アイテム・マップ', SITE_DESC)
 
-const RANKING = '/guide/ranking'
+const RANKING = '/guide/ranking-no-doping'
 export default function Home() {
   const floors = maps.reduce((n, m) => n + m.floors.length, 0)
-  const main: [string, string, string, string, IconName][] = [
-    ['/units', 'ユニット一覧', `${units.length}体`, '能力、技、ドロップ、装備、仲間にする方法', 'unit'],
-    ['/items', 'アイテム一覧', `${items.length}種`, '効果、落とすユニットと確率、宝箱、装備できるユニット', 'item'],
-    ['/skills', '技一覧', `${units.reduce((n, u) => n + u.skills.length, 0)}件`, '威力、命中、効果、使うユニット', 'skill'],
-    ['/spells', '魔法一覧', `${spells.length}種`, '6属性の全魔法と、使えるユニット', 'spell'],
-    ['/maps', 'ダンジョンマップ', `${floors}フロア`, `${maps.length}ダンジョンの全フロア`, 'map'],
-    ['/guide', '攻略・解説', `${guides.length}ページ`, '相性、状態異常、ランキング、小技、計算式', 'guide'],
+  const main: [string, string, string, string][] = [
+    ['/units', 'ユニット一覧', `${units.length}体`, '能力、技、ドロップ、装備、仲間にする方法'],
+    ['/items', 'アイテム一覧', `${items.length}種`, '効果、落とすユニットと確率、宝箱、装備できるユニット'],
+    ['/skills', '技一覧', `${units.reduce((n, u) => n + u.skills.length, 0)}件`, '威力、命中、効果、使うユニット'],
+    ['/spells', '魔法一覧', `${spells.length}種`, '6属性の全魔法と、使えるユニット'],
+    ['/maps', 'ダンジョンマップ', `${floors}フロア`, `${maps.length}ダンジョンの全フロア`],
+    ['/guide', '攻略・解説', `${guides.length}ページ`, '相性、状態異常、ランキング、小技、計算式'],
   ]
   const want: [string, string][] = [
     ['/items?get=drop', '敵が落とすアイテム'], ['/items?get=lake', '妖精の湖で手に入るアイテム'], ['/items?get=chest', '宝箱に入っているアイテム'], ['/guide/tavern', '酒場で仲間になるユニットの条件'],
@@ -37,13 +36,13 @@ export default function Home() {
         <Search variant="hero" />
       </div>
       <Section id="contents" title="コンテンツ">
-        <div className="table-wrap"><table className="contents"><tbody>{main.map(([href, name, count, desc, icon]) => <tr key={href}><th scope="row"><Link href={href}><PixelIcon name={icon} size={36} /><span>{name}</span></Link></th><td className="num">{count}</td><td>{desc}</td></tr>)}</tbody></table></div>
+        <div className="table-wrap"><table className="contents"><tbody>{main.map(([href, name, count, desc]) => <tr key={href}><th scope="row"><Link href={href}>{name}</Link></th><td className="num">{count}</td><td>{desc}</td></tr>)}</tbody></table></div>
       </Section>
       <div className="home-cols">
         <Section id="want" title="目的から探す"><ul className="links">{want.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul></Section>
         <Section id="update" title="更新履歴"><dl className="updates">{updates.map((x) => <div key={x.text}><dt>{x.date}{x.isNew && <em className="new">NEW!</em>}</dt><dd>{x.href ? <Link href={x.href}>{x.text}</Link> : x.text}</dd></div>)}</dl></Section>
       </div>
-      <Section id="ranking" title="最強ユニット TOP10" note={<>強化アイテムを使う前提の総合ランキングです。<Link href={RANKING}>採点の基準と11位以下</Link></>}>
+      <Section id="ranking" title="最強ユニット TOP10" note={<>レベルアップと装備だけで戦う場合の総合ランキングです（ガーディアンは除く）。<Link href={RANKING}>採点の基準と11位以下</Link></>}>
         <div className="table-wrap"><table><thead><tr><th>順位</th><th>ユニット</th><th>種族</th><th>属性</th></tr></thead><tbody>{top.map(({ u, rank }) => <tr key={u.id}><td className="num">{rank}位</td><th scope="row"><Link href={`/units/${u.id}`}>{u.short}</Link></th><td>{u.race}</td><td><Attrs list={u.attrs} /></td></tr>)}</tbody></table></div>
       </Section>
       <Section id="guides" title="攻略・解説"><dl className="guide-list">{guides.map((g) => <div key={g.slug}><dt><Link href={`/guide/${g.slug}`}>{g.title}</Link></dt><dd>{g.desc}</dd></div>)}</dl></Section>

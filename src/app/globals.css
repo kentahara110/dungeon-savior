@@ -23,19 +23,14 @@ h3 { font-size: 1.02rem; margin: 1.25rem 0 .4rem; } h3::before { content: "●";
 p { margin: .5rem 0; }
 small, .note { color: var(--muted); font-size: .85rem; }
 .note a { margin-inline: .25em; }
-.px { flex: none; }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 8px; top: 8px; z-index: 99; background: var(--panel); padding: 8px; }
 
-/* 外枠・題字・左メニュー */
+/* 外枠・左メニュー */
 .page { max-width: 1240px; margin: 0 auto; background: var(--bg); border-inline: 4px ridge #b7a05e; }
-.banner { padding: 20px 20px 14px; text-align: center; background: #0a0d20 linear-gradient(#0a0d20, #2a1238 65%, #6b1a1a); border-bottom: 4px ridge #b7a05e; }
-.banner a, .banner a:hover { display: inline-block; text-decoration: none; background: none; font-family: "Hiragino Mincho ProN", "MS PMincho", "Yu Mincho", serif; font-weight: 700; line-height: 1.25; }
-.banner b { display: block; font-size: clamp(1.7rem, 6vw, 3.4rem); letter-spacing: .06em; background: linear-gradient(#fffbe0, #f8d64e 45%, #c46a12 55%, #ffe88a); background-clip: text; color: transparent; filter: drop-shadow(2px 2px 0 #000); }
-.banner span { color: #fff; font-size: clamp(.95rem, 2.4vw, 1.3rem); letter-spacing: .5em; margin-right: -.5em; text-shadow: 1px 1px 0 #000; }
-.banner p { margin: 6px 0 0; color: #d9cfae; font: .72rem/1.4 "Courier New", monospace; letter-spacing: .15em; }
 .toolbar { position: sticky; top: 0; z-index: 20; background: var(--face); border: 2px outset var(--hi); font-size: .95rem; }
 .toolbar-row { display: flex; align-items: center; gap: 10px; height: 49px; padding: 0 8px; }
 .home, .nav-bar a { display: inline-grid; place-items: center; min-height: 36px; padding: 3px 14px; color: var(--text); background: var(--face); border: 2px outset var(--hi); text-decoration: none; font-weight: 700; } .home:visited, .nav-bar a:visited { color: var(--text); } .home:hover, .nav-bar a:hover { color: #c00000; }
+.home { white-space: nowrap; } .narrow { display: none; }
 .nav-bar { display: none; }
 .frame { display: grid; grid-template-columns: 216px minmax(0, 1fr); align-items: start; }
 .side { position: sticky; top: var(--header); height: calc(100vh - var(--header)); overflow-y: auto; padding: 10px; background: #f3e9c8; border-right: 4px ridge #b7a05e; font-size: .95rem; scrollbar-color: var(--lo) var(--face); scrollbar-width: thin; }
@@ -46,6 +41,7 @@ small, .note { color: var(--muted); font-size: .85rem; }
 .visits { margin: 18px 0 8px; text-align: center; font-size: .8rem; } .digits { display: inline-block; padding: 1px 6px; color: #46ff5a; background: #000; border: 2px inset #999; font: 700 1.1rem/1.3 "Courier New", monospace; letter-spacing: .18em; }
 main { min-width: 0; padding: 14px 18px 48px; }
 .site-footer { border-top: 4px ridge #b7a05e; padding: 14px 16px; text-align: center; background: #f3e9c8; font-size: .88rem; }
+.copyright { font-size: .75rem; color: var(--muted); }
 
 /* 検索 */
 .search { position: relative; flex: 1; min-width: 0; } .search-header { max-width: 460px; margin-left: auto; }
@@ -124,9 +120,9 @@ button { min-height: 36px; padding: 4px 14px; border: 2px outset var(--hi); back
 .with-toc { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 20px; align-items: start; margin-top: 16px; }
 .toc { padding: 8px 10px; background: #f3e9c8; border: 2px ridge #d8c993; position: sticky; top: calc(var(--header) + 12px); max-height: calc(100vh - var(--header) - 24px); overflow-y: auto; font-size: .85rem; line-height: 1.5; } .toc ul { list-style: none; margin: 0; padding: 0; } .toc li { padding: 3px 0; } .toc .d3 { padding-left: 1em; } 
 .with-toc .prose { order: -1; } .prose { min-width: 0; } .prose h2 { margin-top: 2.2rem; } .prose h2:first-child { margin-top: 0; } .prose h3 { font-size: 1.08rem; margin-top: 1.7rem; }
-.prose > p, .prose li { max-width: 46em; } .prose ul, .prose ol { padding-left: 1.4em; } .prose table { width: auto; min-width: 100%; } .prose td { min-width: 3.5em; }
+.prose > p, .prose li { max-width: 46em; } .prose ul, .prose ol { padding-left: 1.4em; } .prose table { width: auto; min-width: 100%; } .prose td { min-width: 6.5em; } .prose td[class] { min-width: 3.5em; }
 .prose blockquote { margin: 12px 0; padding: 4px 14px; background: var(--sunken); color: var(--muted); }
-code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; } code { background: var(--sunken); padding: 1px 5px; border-radius: 4px; } pre { overflow-x: auto; padding: 12px; background: var(--sunken); line-height: 1.4; } pre code { padding: 0; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; } code { background: var(--sunken); padding: 1px 5px; border-radius: 4px; } pre { overflow-x: auto; padding: 12px; background: var(--sunken); line-height: 1.4; } pre code { padding: 0; } .prose td code { white-space: nowrap; } .language-codes { display: block; columns: 9em; }
 
 /* 解説ページの最後の補足 */
 .prose h2[id="攻略本との違い"], .prose h2[id="攻略本との違い"] ~ * { font-size: .82rem; color: var(--muted); } .prose h2[id="攻略本との違い"] { padding: 0; background: none; border: 0; font-weight: 400; }
@@ -147,7 +143,7 @@ code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .8
   :root { --header: 97px; }
   .page { border: 0; } .frame { display: block; } .side { position: static; height: auto; display: flow-root; border: 0; border-top: 4px ridge #b7a05e; } .nav-side, .side-title:first-child { display: none; }
   .frame { display: flex; flex-direction: column; align-items: stretch; } .side { order: 2; } .side-list li { padding: 8px 0; }
-  .banner { padding: 12px 8px 10px; } .banner p { font-size: .62rem; }
+  .wide { display: none; } .narrow { display: inline; }
   .nav-bar { display: flex; gap: 2px; height: 44px; overflow-x: auto; scrollbar-width: none; padding: 0 4px 4px; } .nav-bar a { flex: 1 0 auto; padding: 2px 6px; font-size: .84rem; white-space: nowrap; }
   h1 { font-size: 1.2rem; padding: 8px 10px; } h2 { font-size: 1.08rem; } main { padding: 10px 10px 36px; } input[type=search], select { font-size: 16px; }
   .contents .num { white-space: nowrap; } .contents th a { flex-direction: column; align-items: flex-start; gap: 2px; font-size: .95rem; }

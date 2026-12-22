@@ -55,6 +55,8 @@ export function BookNotes({ list }: { list: ReactNode[] }) {
 /** 表の行の見出しに使う列。ユニット名の列があれば必ず含める */
 const summaryCells = (cells: [string, string][]) => {
   const u = cells.find(([k]) => k === 'ユニット')
+  const skill = cells.find(([k]) => k === '技')
+  if (skill) return [skill]
   return u && u !== cells[0] ? [cells[0], u] : cells.slice(0, 2)
 }
 
@@ -70,7 +72,7 @@ export function Mentions({ list }: { list: Mention[] }) {
           {ms.map((m, i) =>
             m.kind === 'text' ? <RichText key={i} html={m.html!} />
             : m.kind === 'rank' ? (
-              <details key={i}><summary><b>{m.rank}位</b></summary><Facts rows={m.cells!} /></details>
+              <details key={i}><summary><b>{m.rank}位</b>{m.cells!.filter(([k]) => k === '技').map(([, v]) => `　${v}`)}</summary><Facts rows={m.cells!} /></details>
             ) : (
               <details key={i}><summary><RichText inline html={summaryCells(m.cells!).map(([k, v]) => `${k}：${v}`).join('　')} /></summary>
                 <Facts rows={m.cells!.map(([k, v]) => [k, <RichText key={k} inline html={v} />])} />

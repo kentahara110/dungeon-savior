@@ -25,11 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body id="top">
         <a className="skip" href="#main">本文へ移動</a>
         <div className="page">
-          <header className="banner">
-            <Link href="/"><b>ダンジョンセイバー</b><span>攻略データベース</span></Link>
-            <p>GAME BOY COLOR　DUNGEON SAVIOR</p>
-          </header>
-          <div className="toolbar"><div className="toolbar-row"><Link className="home" href="/">TOP</Link><Search variant="header" /></div><Nav variant="bar" /></div>
+          <header className="toolbar"><div className="toolbar-row"><Link className="home" href="/" aria-label={`${SITE_NAME} トップページ`}><span className="wide">{SITE_NAME}</span><span className="narrow">TOP</span></Link><Search variant="header" /></div><Nav variant="bar" /></header>
           <div className="frame">
             <aside className="side">
               <p className="side-title">メニュー</p>
@@ -43,6 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <footer className="site-footer">
             <p><a href="#top">▲ページの先頭へ</a>　｜　<Link href="/">トップページに戻る</Link></p>
             <p>「ダンジョンセイバー」の非公式ファンサイトです。</p>
+            <p className="copyright">管理人：マリリスのおにいちゃん<br />© 2026 マリリスのおにいちゃん All rights reserved.</p>
           </footer>
         </div>
       </body>
