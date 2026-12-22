@@ -1,5 +1,7 @@
 /** トップページの更新履歴。新しいものを上に足す */
 export const updates: { date: string; text: string; href?: string; isNew?: boolean }[] = [
+  { date: '2026/12/23', text: '理論値最強ユニット考察を、実戦で通ったダメージと打たれ強さの順位に作り直しました。', href: '/guide/ranking', isNew: true },
+  { date: '2026/12/23', text: '最強ユニット考察の打たれ強さを、実戦で測った順位に更新しました。', href: '/guide/ranking-no-doping', isNew: true },
   { date: '2026/12/23', text: 'ヤミギツネを酒場に出すコードに、ヒノマルとフウセツが部隊にいると出る版を追加しました。', href: '/guide/cheats', isNew: true },
   { date: '2026/12/23', text: '「クラスチェンジアイテムについて」のページを追加しました。', href: '/guide/class-change', isNew: true },
   { date: '2026/12/23', text: '「ヤミギツネについて」のページを追加しました。', href: '/guide/yamigitsune', isNew: true },
