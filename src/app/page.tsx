@@ -1,39 +1,57 @@
 import Link from 'next/link'
+import { PixelIcon, type IconName } from '@/components/PixelIcon'
 import { Search } from '@/components/Search'
+import { Attrs, Section } from '@/components/ui'
 import { guides, items, maps, spells, units } from '@/lib/data'
+import { GAME, jsonLd, pageMeta, SITE_DESC, SITE_NAME, SITE_URL } from '@/lib/site'
+import { updates } from '@/lib/updates'
 
+export const metadata = pageMeta('/', 'ダンジョンセイバー攻略データベース｜全ユニット・アイテム・マップ', SITE_DESC)
+
+const RANKING = '/guide/ranking'
 export default function Home() {
-  const main = [
-    ['/units', 'ユニット', `${units.length}体`, '能力、技、ドロップ、装備、出現条件'],
-    ['/items', 'アイテム', `${items.length}種`, '効果、落とすユニット、宝箱、装備できるユニット'],
-    ['/skills', '技', `${units.reduce((n, u) => n + u.skills.length, 0)}件`, '威力、命中、実際の効果、使うユニット'],
-    ['/spells', '魔法', `${spells.length}種`, '6属性の全魔法と、使えるユニット'],
-    ['/maps', 'ダンジョンマップ', `${maps.reduce((n, m) => n + m.floors.length, 0)}フロア`, '13ダンジョンの全フロア'],
+  const floors = maps.reduce((n, m) => n + m.floors.length, 0)
+  const main: [string, string, string, string, IconName][] = [
+    ['/units', 'ユニット一覧', `${units.length}体`, '能力、技、ドロップ、装備、仲間にする方法', 'unit'],
+    ['/items', 'アイテム一覧', `${items.length}種`, '効果、落とすユニットと確率、宝箱、装備できるユニット', 'item'],
+    ['/skills', '技一覧', `${units.reduce((n, u) => n + u.skills.length, 0)}件`, '威力、命中、効果、使うユニット', 'skill'],
+    ['/spells', '魔法一覧', `${spells.length}種`, '6属性の全魔法と、使えるユニット', 'spell'],
+    ['/maps', 'ダンジョンマップ', `${floors}フロア`, `${maps.length}ダンジョンの全フロア`, 'map'],
+    ['/guide', '攻略・解説', `${guides.length}ページ`, '相性、状態異常、ランキング、小技、計算式', 'guide'],
   ]
-  const want = [
-    ['/items?get=drop', '敵が落とすアイテム'], ['/items?get=lake', '妖精の湖で手に入るアイテム'], ['/units?group=その他', '酒場で仲間になるユニット'],
+  const want: [string, string][] = [
+    ['/items?get=drop', '敵が落とすアイテム'], ['/items?get=lake', '妖精の湖で手に入るアイテム'], ['/items?get=chest', '宝箱に入っているアイテム'], ['/guide/tavern', '酒場で仲間になるユニットの条件'],
     ['/units?trait=magicNull', '魔法を無効化するユニット'], ['/units?trait=physNull', '物理を無効化するユニット'], ['/guide/item-guide', '装備の注意点（無効化100%超え）'],
-    ['/guide/compatibility', '属性・種族の相性表'], ['/guide/ranking', '最強ユニットランキング'],
+    ['/guide/compatibility', '属性・種族の相性表'], ['/guide/tips', 'アイテム増殖などの小技・バグ技'], ['/guide/cheats', 'チートコード'],
   ]
+  const top = units.flatMap((u) => u.mentions.filter((m) => m.kind === 'rank' && m.head === '総合最強ランキング' && m.url.startsWith(`${RANKING}#`)).map((m) => ({ u, rank: m.rank! }))).sort((a, b) => a.rank - b.rank).slice(0, 10)
   return (
     <>
-      <section className="hero">
-        <h1>ダンジョンセイバー 攻略データベース</h1>
-        <p>全ユニット・全アイテムのデータを、攻略本の記載とROM解析で分かった実際の仕様の両方で調べられます。</p>
+      {SITE_URL && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
+        '@type': 'WebSite', name: SITE_NAME, alternateName: ['ダンジョンセイバー攻略', 'ダンジョンセイバー'], url: `${SITE_URL}/`, inLanguage: 'ja', description: SITE_DESC,
+        about: { '@type': 'VideoGame', name: GAME, alternateName: 'DUNGEON SAVIOR', gamePlatform: 'Game Boy Color', genre: 'ロールプレイングゲーム', datePublished: '2000-08-04', publisher: { '@type': 'Organization', name: 'J・ウイング' } },
+      })} />}
+      <h1><span className="nb">ダンジョンセイバー</span><span className="nb">攻略データベース</span></h1>
+      <div className="welcome">
+        <p>ゲームボーイカラーのRPG「<strong>ダンジョンセイバー</strong>」の攻略サイトへようこそ。全ユニット・全アイテムのデータを検索できます。</p>
         <Search variant="hero" />
-      </section>
-      <section className="section">
-        <h2>データベース</h2>
-        <div className="cards">{main.map(([href, name, count, desc]) => <Link key={href} href={href} className="card"><b>{name}</b><em>{count}</em><span>{desc}</span></Link>)}</div>
-      </section>
-      <section className="section">
-        <h2>目的から探す</h2>
-        <div className="chips">{want.map(([href, label]) => <Link key={href} className="chip" href={href}>{label}</Link>)}</div>
-      </section>
-      <section className="section">
-        <h2>攻略・解説</h2>
-        <div className="cards">{guides.map((g) => <Link key={g.slug} href={`/guide/${g.slug}`} className="card"><b>{g.title}</b><span>{g.desc}</span></Link>)}</div>
-      </section>
+      </div>
+      <Section id="contents" title="コンテンツ">
+        <div className="table-wrap"><table className="contents"><tbody>{main.map(([href, name, count, desc, icon]) => <tr key={href}><th scope="row"><Link href={href}><PixelIcon name={icon} size={36} /><span>{name}</span></Link></th><td className="num">{count}</td><td>{desc}</td></tr>)}</tbody></table></div>
+      </Section>
+      <div className="home-cols">
+        <Section id="want" title="目的から探す"><ul className="links">{want.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul></Section>
+        <Section id="update" title="更新履歴"><dl className="updates">{updates.map((x) => <div key={x.text}><dt>{x.date}{x.isNew && <em className="new">NEW!</em>}</dt><dd>{x.href ? <Link href={x.href}>{x.text}</Link> : x.text}</dd></div>)}</dl></Section>
+      </div>
+      <Section id="ranking" title="最強ユニット TOP10" note={<>強化アイテムを使う前提の総合ランキングです。<Link href={RANKING}>採点の基準と11位以下</Link></>}>
+        <div className="table-wrap"><table><thead><tr><th>順位</th><th>ユニット</th><th>種族</th><th>属性</th></tr></thead><tbody>{top.map(({ u, rank }) => <tr key={u.id}><td className="num">{rank}位</td><th scope="row"><Link href={`/units/${u.id}`}>{u.short}</Link></th><td>{u.race}</td><td><Attrs list={u.attrs} /></td></tr>)}</tbody></table></div>
+      </Section>
+      <Section id="guides" title="攻略・解説"><dl className="guide-list">{guides.map((g) => <div key={g.slug}><dt><Link href={`/guide/${g.slug}`}>{g.title}</Link></dt><dd>{g.desc}</dd></div>)}</dl></Section>
+      <Section id="maps" title="ダンジョンマップ"><ul className="links cols">{maps.map((m) => <li key={m.slug}><Link href={`/maps/${m.slug}`}>{m.name}</Link>（{m.type}）</li>)}</ul></Section>
+      <Section id="about" title="ダンジョンセイバーとは">
+        <p>「ダンジョンセイバー」（DUNGEON SAVIOR）は、2000年8月4日にJ・ウイングから発売された、ゲームボーイカラー用のロールプレイングゲームです。属性や種族の違うユニットを集めて部隊を作り、レベルを上げて戦います。</p>
+        <p>このサイトでは、{units.length}体のユニットの能力と技、{items.length}種のアイテムの効果と入手方法、{maps.length}ダンジョン{floors}フロアのマップを調べられます。</p>
+      </Section>
     </>
   )
 }

@@ -1,10 +1,10 @@
-import type { Metadata } from 'next'
 import { Crumbs } from '@/components/ui'
 import { itemByNo, units } from '@/lib/data'
 import { norm } from '@/lib/format'
 import { UnitList, type UnitRow } from './UnitList'
+import { pageMeta } from '@/lib/site'
 
-export const metadata: Metadata = { title: 'ユニット一覧' }
+export const metadata = pageMeta('/units', 'ユニット一覧', 'ダンジョンセイバーの全228ユニットの一覧。種族、属性、ランク、成長率で絞り込みと並べ替えができます。各ページに技、ドロップアイテム、装備、仲間にする方法を載せています。')
 export default function Page() {
   const rows: UnitRow[] = units.map((u) => ({
     id: u.id, short: u.short, title: u.title, race: u.race, group: u.group, rank: u.rank, attrs: u.attrs,

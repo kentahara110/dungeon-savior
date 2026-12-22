@@ -6,7 +6,7 @@ import { matches, RANKS } from '@/lib/format'
 import { useFilters } from '@/lib/useFilters'
 
 export type ItemRow = { id: string; inBook: boolean; name: string; cat: string; type: string; rarity: string; get: string[]; effect: string; stats: string; drops: string[]; eq: number[]; hay: string }
-const GET: [string, string][] = [['drop', '敵が落とす'], ['chest', '宝箱'], ['lake', '妖精の湖'], ['trade', '酒場で交換'], ['none', '入手経路なし']]
+const GET: [string, string][] = [['drop', '敵が落とす'], ['chest', '宝箱'], ['lake', '妖精の湖'], ['trade', '酒場で交換'], ['none', '通常は手に入らない']]
 
 export function ItemList({ rows, units }: { rows: ItemRow[]; units: [string, string][] }) {
   const { f, set, reset, dirty, sync } = useFilters({ q: '', cat: '', type: '', rarity: '', get: '', eq: '', sort: '' })

@@ -1,32 +1,50 @@
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { Nav } from '@/components/Nav'
+import { GuideNav, Nav } from '@/components/Nav'
 import { Search } from '@/components/Search'
+import { VisitCount } from '@/components/VisitCount'
+import { guides } from '@/lib/data'
+import { SITE_DESC, SITE_NAME, SITE_URL } from '@/lib/site'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: { default: 'ダンジョンセイバー 攻略データベース', template: '%s | ダンジョンセイバー 攻略データベース' },
-  description: 'ゲームボーイカラー「ダンジョンセイバー」の全ユニット・全アイテム・技・魔法・マップのデータベース。攻略本の記載と、ROM解析で分かった実際の仕様をまとめています。',
+  metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
+  title: SITE_NAME,
+  description: SITE_DESC,
+  applicationName: SITE_NAME,
+  // Google Search Console の「HTMLタグ」で所有権を確認するときに使う
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  formatDetection: { telephone: false },
 }
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, colorScheme: 'light dark' }
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, colorScheme: 'light', themeColor: '#1c2452' }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ja" data-scroll-behavior="smooth">
-      <body>
+      <body id="top">
         <a className="skip" href="#main">本文へ移動</a>
-        <header className="site-header">
-          <div className="bar">
-            <Link className="logo" href="/">ダンジョンセイバー<small>攻略データベース</small></Link>
-            <Search variant="header" />
+        <div className="page">
+          <header className="banner">
+            <Link href="/"><b>ダンジョンセイバー</b><span>攻略データベース</span></Link>
+            <p>GAME BOY COLOR　DUNGEON SAVIOR</p>
+          </header>
+          <div className="toolbar"><div className="toolbar-row"><Link className="home" href="/">TOP</Link><Search variant="header" /></div><Nav variant="bar" /></div>
+          <div className="frame">
+            <aside className="side">
+              <p className="side-title">メニュー</p>
+              <Nav variant="side" />
+              <p className="side-title">攻略・解説</p>
+              <GuideNav list={guides.map((g) => [`/guide/${g.slug}`, g.title])} />
+              <VisitCount />
+            </aside>
+            <main id="main">{children}</main>
           </div>
-          <Nav />
-        </header>
-        <main id="main">{children}</main>
-        <footer className="site-footer">
-          <p>攻略本の記載と、ゲームのROMを調べて分かった実際の仕様をまとめた非公式のデータベースです。</p>
-        </footer>
+          <footer className="site-footer">
+            <p><a href="#top">▲ページの先頭へ</a>　｜　<Link href="/">トップページに戻る</Link></p>
+            <p>「ダンジョンセイバー」の非公式ファンサイトです。</p>
+          </footer>
+        </div>
       </body>
     </html>
   )

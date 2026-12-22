@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { ATTR_KEY } from '@/lib/format'
 import type { Item, Mention, Unit } from '@/lib/types'
+import { abs, jsonLd } from '@/lib/site'
 import { RichText } from './RichText'
 
 export const Attr = ({ a }: { a: string }) => <span className={`attr attr-${ATTR_KEY[a] ?? 'none'}`}>{a}</span>
@@ -12,10 +13,12 @@ export const UnitLink = ({ u }: { u: Pick<Unit, 'id' | 'short'> }) => <Link clas
 export const ItemLink = ({ i }: { i: Pick<Item, 'id' | 'name'> }) => <Link className="chip" href={`/items/${i.id}`}>{i.name}</Link>
 
 export function Crumbs({ path }: { path: [string, string?][] }) {
+  const list: [string, string?][] = [['トップ', '/'], ...path]
   return (
     <nav className="crumbs" aria-label="現在地">
+      {abs('/') && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: href && abs(href) })) })} />}
       <Link href="/">トップ</Link>
-      {path.map(([label, href]) => <span key={label}> › {href ? <Link href={href}>{label}</Link> : label}</span>)}
+      {path.map(([label, href]) => <span key={label}> &gt; {href ? <Link href={href}>{label}</Link> : label}</span>)}
     </nav>
   )
 }
@@ -25,6 +28,7 @@ export function Section({ id, title, note, children }: { id: string; title: stri
       <h2>{title}</h2>
       {note && <p className="note">{note}</p>}
       {children}
+      <p className="to-top"><a href="#top">▲ページの先頭へ</a></p>
     </section>
   )
 }
@@ -37,12 +41,16 @@ export function Facts({ rows }: { rows: [string, ReactNode][] }) {
 export function Pager({ prev, next }: { prev?: { href: string; label: string }; next?: { href: string; label: string } }) {
   return (
     <nav className="pager" aria-label="前後のページ">
-      {prev ? <Link href={prev.href}>← {prev.label}</Link> : <span />}
-      {next ? <Link href={next.href}>{next.label} →</Link> : <span />}
+      {prev ? <Link href={prev.href}>&lt;&lt; {prev.label}</Link> : <span />}
+      {next ? <Link href={next.href}>{next.label} &gt;&gt;</Link> : <span />}
     </nav>
   )
 }
-export const MarkLegend = () => <>◎＝動かして確認、○＝プログラムを読んで確認、△＝大筋だけ確認または未調査。 </>
+/** 攻略本と違うところ。目立たないように、ページの最後に畳んで置く */
+export function BookNotes({ list }: { list: ReactNode[] }) {
+  if (!list.length) return null
+  return <details className="book-notes"><summary>補足：攻略本と違うところ（{list.length}件）</summary><ul>{list.map((n, i) => <li key={i}>{n}</li>)}</ul></details>
+}
 
 /** 表の行の見出しに使う列。ユニット名の列があれば必ず含める */
 const summaryCells = (cells: [string, string][]) => {

@@ -1,9 +1,9 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Crumbs } from '@/components/ui'
 import { maps } from '@/lib/data'
+import { pageMeta } from '@/lib/site'
 
-export const metadata: Metadata = { title: 'ダンジョンマップ' }
+export const metadata = pageMeta('/maps', 'ダンジョンマップ一覧', 'ダンジョンセイバーの全13ダンジョン・92フロアのマップ。階段、扉、トラップ、ガーディアン部隊の位置を載せています。')
 export default function Page() {
   return (
     <>

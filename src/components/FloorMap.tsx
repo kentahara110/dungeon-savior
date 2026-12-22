@@ -4,7 +4,7 @@ const FIXED: Record<string, Cell> = {
   '@': { cls: 'start', icon: '始', label: 'スタート地点' }, '<': { cls: 'stair', icon: '▲', label: '上り階段' }, '>': { cls: 'stair', icon: '▼', label: '下り階段' },
   '[ ]': { cls: 'door', icon: '扉', label: '扉' }, '[*]': { cls: 'door', icon: '鍵', label: '鍵付きの扉' }, G: { cls: 'boss', icon: 'G', label: 'ガーディアン部隊' },
   '(O)': { cls: 'trap', icon: '穴', label: 'シュート（落とし穴）' }, '(^)': { cls: 'trap', icon: '棘', label: 'ピット（トゲ付きの穴）' }, '(_)': { cls: 'trap', icon: '盥', label: 'たらい' }, '(*)': { cls: 'trap', icon: '爆', label: '爆弾' },
-  '(!)': { cls: 'trap', icon: '！', label: 'アラーム' }, '(=)': { cls: 'trap', icon: '跳', label: 'トランポリンのような絵（名称不明）' },
+  '(!)': { cls: 'trap', icon: '！', label: 'アラーム' }, '(=)': { cls: 'trap', icon: '跳', label: 'トランポリン' },
   '[V]': { cls: 'object', icon: '魔', label: '青い魔物の顔の置物' }, '[W]': { cls: 'object', icon: '像', label: '女性の像' }, '[R]': { cls: 'object', icon: '玉', label: '赤い玉の置物' },
 }
 const TRAP: Record<string, [string, string]> = { A: ['矢', '矢'], G: ['毒', 'ガス'], M: ['陣', '魔法陣'], S: ['槍', '槍'] }
@@ -21,7 +21,6 @@ export function Legend({ cells }: { cells: Set<string> }) {
   return (
     <details className="legend" open><summary>記号の見方</summary>
       <ul>{list.map((c) => { const x = cell(c); return <li key={c}><span className={`cell ${x.cls}`}>{x.icon}</span>{x.label}</li> })}</ul>
-      <p className="note">扉、トラップ、置物の名前は、攻略本の絵柄から判断したものです。D・C・Bは、本のアイコンに付いている文字です。</p>
     </details>
   )
 }

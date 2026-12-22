@@ -4,12 +4,13 @@ import { notFound } from 'next/navigation'
 import { RichText } from '@/components/RichText'
 import { Crumbs } from '@/components/ui'
 import { guides } from '@/lib/data'
+import { pageMeta } from '@/lib/site'
 
 type Props = { params: Promise<{ slug: string }> }
 export const dynamicParams = false
 export const generateStaticParams = () => guides.map((g) => ({ slug: g.slug }))
 const find = async (p: Props['params']) => { const { slug } = await p; return guides.find((g) => g.slug === slug) }
-export async function generateMetadata({ params }: Props): Promise<Metadata> { const g = await find(params); return g ? { title: g.title, description: g.desc } : {} }
+export async function generateMetadata({ params }: Props): Promise<Metadata> { const g = await find(params); return g ? pageMeta(`/guide/${g.slug}`, g.title, `ダンジョンセイバーの${g.title}。${g.desc}`) : {} }
 
 export default async function Page({ params }: Props) {
   const g = await find(params)

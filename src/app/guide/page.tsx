@@ -1,9 +1,9 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Crumbs } from '@/components/ui'
 import { guides } from '@/lib/data'
+import { pageMeta } from '@/lib/site'
 
-export const metadata: Metadata = { title: '攻略・解説' }
+export const metadata = pageMeta('/guide', '攻略・解説', 'ダンジョンセイバーの攻略と解説。属性・種族の相性表、状態異常、最強ユニットランキング、酒場ユニットの条件、小技・バグ技、ダメージの計算式。')
 export default function Page() {
   return (
     <><Crumbs path={[['攻略・解説']]} /><h1>攻略・解説</h1>

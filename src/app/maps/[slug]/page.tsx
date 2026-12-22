@@ -4,12 +4,13 @@ import { notFound } from 'next/navigation'
 import { FloorMap, Legend } from '@/components/FloorMap'
 import { Crumbs, Facts, Pager, UnitLink } from '@/components/ui'
 import { maps, unitById } from '@/lib/data'
+import { pageMeta } from '@/lib/site'
 
 type Props = { params: Promise<{ slug: string }> }
 export const dynamicParams = false
 export const generateStaticParams = () => maps.map((m) => ({ slug: m.slug }))
 const find = async (p: Props['params']) => { const { slug } = await p; return maps.findIndex((m) => m.slug === slug) }
-export async function generateMetadata({ params }: Props): Promise<Metadata> { const m = maps[await find(params)]; return m ? { title: `${m.name}のダンジョンマップ` } : {} }
+export async function generateMetadata({ params }: Props): Promise<Metadata> { const m = maps[await find(params)]; return m ? pageMeta(`/maps/${m.slug}`, `${m.name}（${m.type}）のダンジョンマップ`, `ダンジョンセイバーの${m.type}「${m.name}」の全${m.floors.length}フロアのマップ。階段、扉、トラップ、ガーディアン部隊の位置を載せています。`) : {} }
 
 export default async function Page({ params }: Props) {
   const at = await find(params), m = maps[at]

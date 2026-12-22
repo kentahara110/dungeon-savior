@@ -3,24 +3,25 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { RichText } from '@/components/RichText'
-import { Attrs, Crumbs, Facts, ItemLink, Jump, MarkLegend, Mentions, Pager, Rank, Section, UnitLink } from '@/components/ui'
+import { Attrs, BookNotes, Crumbs, Facts, ItemLink, Jump, Mentions, Pager, Rank, Section, UnitLink } from '@/components/ui'
 import { itemByNo, maps, spells, unitById, units } from '@/lib/data'
 import { ATTR_KEY, GROWTH_RANGE, rate } from '@/lib/format'
 import type { Compat } from '@/lib/types'
+import { pageMeta } from '@/lib/site'
 
 type Props = { params: Promise<{ id: string }> }
 export const dynamicParams = false
 export const generateStaticParams = () => units.map((u) => ({ id: u.id }))
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const u = unitById((await params).id)
-  return u ? { title: u.name, description: `${u.name}（${u.race}・${u.attrs.join('')}属性）の能力、技、ドロップアイテム、装備、相性。` } : {}
+  return u ? pageMeta(`/units/${u.id}`, `${u.name}の能力・技・ドロップ`, `ダンジョンセイバーのユニット「${u.name}」（${u.race}・${u.attrs.join('')}属性・ランク${u.rank}）のデータ。${u.skills.length ? `技は${u.skills.map((s) => s.name).join('、')}。` : ''}${u.drops.length ? 'ドロップアイテムと確率、' : ''}装備できるアイテム、相性も載せています。`) : {}
 }
 
 const yes = (b: boolean) => (b ? '○' : '×')
 const CompatList = ({ c }: { c: Compat }) => (
   <Facts rows={(['◎', '○', '△'] as const).map((m) => [`${m} ${{ '◎': '1.5倍', '○': '1.25倍', '△': '0.75倍' }[m]}`, c[m].join('、') || '—'])} />
 )
-const LIMIT: Record<string, string> = { C: '6体', B: '4体（本では3体）', A: '2体', S: '1体' }
+const LIMIT: Record<string, string> = { C: '6体', B: '4体', A: '2体', S: '1体' }
 
 export default async function Page({ params }: Props) {
   const u = unitById((await params).id)
@@ -43,11 +44,6 @@ export default async function Page({ params }: Props) {
           ['HP回復（毎ターン）', u.hpRegen], ['MP回復（毎ターン）', u.mpRegen], ['復活', yes(u.revive)],
           ['部隊に入れられる数', u.no <= 12 || u.id === '228' ? '—' : LIMIT[u.rank]],
         ]} />
-        {u.corrections.length > 0 && (
-          <div className="callout"><b>攻略本と実際の値が違います</b>
-            <ul>{u.corrections.map((c) => <li key={c.field}>{c.field}：本では「{c.book}」、実際は「{c.actual}」</li>)}</ul>このページの値は、実際の値に直しています。
-          </div>
-        )}
       </>
     ), <>英字はレベルアップ時の成長ランク、その下は1レベルごとの上昇値です。<Link href="/guide/unit-guide">くわしい見方</Link></>],
     ['hidden', '隠し能力・リーダー特性', (
@@ -60,7 +56,7 @@ export default async function Page({ params }: Props) {
           <details open={u.commands.units.length <= 12}><summary>対象の{u.commands.units.length}体</summary><div className="chips">{u.commands.units.map((id) => <UnitLink key={id} u={unitById(id)} />)}</div></details></>}
         {u.commandedBy.length > 0 && <><h3>指揮官効果を受けられるリーダー</h3><div className="chips">{u.commandedBy.map((c) => <Link key={c.id} className="chip" href={`/units/${c.id}`}>{unitById(c.id).short}<small>{c.times}回分</small></Link>)}</div></>}
       </>
-    ), <>攻略本に載っていない、ROM解析で分かった能力です。<Link href="/guide/unit-guide#隠し能力">効果の説明</Link></>],
+    ), <Link href="/guide/unit-guide#隠し能力">隠し能力と特性の説明</Link>],
     ['skills', '技', (
       <div className="skills">
         {u.skills.map((s) => (
@@ -69,13 +65,11 @@ export default async function Page({ params }: Props) {
             <ul className="meta">
               {([['対象', s.target], ['位置', s.pos], ['属性', s.attr], ['命中', s.hit], ['判定', s.judge], ['計算', s.calc], ['倍率', s.power]] as const).map(([k, v]) => v && <li key={k}><span>{k}</span>{v}</li>)}
             </ul>
-            <RichText className="effect" html={`${s.effectHtml} <span class="mark">${s.mark}</span>`} />
-            {s.diffHtml && <div className="diff"><b>本との違い</b><RichText inline html={s.diffHtml} /></div>}
-            <details><summary>攻略本の記載</summary><p>{s.book.effect}</p><p className="note">MP {s.book.mp}／範囲 {s.book.range ?? '—'}／属性 {s.book.attr ?? '—'}／命中 {s.book.hit ?? '—'}</p></details>
+            <RichText className="effect" html={s.effectHtml} />
           </article>
         ))}
       </div>
-    ), <><MarkLegend /><Link href="/guide/skill-guide">命中・ダメージの計算</Link></>],
+    ), <Link href="/guide/skill-guide">命中・ダメージの計算</Link>],
     ['magic', '使える魔法', usable.length === 0 ? <p>魔法は使えません。</p> : (
       <>{u.magic.map((m) => (
         <div key={m.attr}><h3><Attrs list={[m.attr]} /> {m.attr}の魔法 レベル{m.level}まで</h3>
@@ -86,15 +80,12 @@ export default async function Page({ params }: Props) {
       <div className="table-wrap" tabIndex={0}><table><thead><tr><th>種類</th><th>アイテム</th><th>レア</th></tr></thead>
         <tbody>{u.trades.map((t) => <tr key={t.slot}><td>{t.slot}</td><td>{t.item ? <Link href={`/items/${itemByNo(t.item).id}`}>{itemByNo(t.item).name}</Link> : <>{t.label}<small className="note">（アイテム一覧にない名前です）</small></>}</td><td>{t.item ? <Rank r={itemByNo(t.item).rarity} /> : '—'}</td></tr>)}</tbody></table></div>
     ) : u.drops.length === 0 ? <p>落とすアイテムはありません。</p> : (
-      <div className="table-wrap" tabIndex={0}><table><thead><tr><th>種類</th><th>アイテム</th><th>レア</th><th>実際の確率</th><th>本の表記</th></tr></thead>
-        <tbody>{[...u.drops].sort((a, b) => b.real - a.real).map((d, i) => {
-          const it = d.item ? itemByNo(d.item) : null
-          return <tr key={i} className={d.real === 0 ? 'off' : ''}><td>{d.slot}</td><td>{it && <Link href={`/items/${it.id}`}>{it.name}</Link>}{d.label && <small className="note">（本では「{d.label}」）</small>}</td><td>{it && <Rank r={it.rarity} />}</td><td><b>{rate(d.real)}</b></td><td>{d.book === null ? '記載なし' : `${d.book}%`}</td></tr>
-        })}</tbody></table></div>
-    ), isNpc ? '酒場でのトレードで手に入ります。敵として倒しても落としません。' : <>実際の確率は1体倒すごとの値で、ROMのドロップ表から計算しました。「落ちない」は、本に1%とあっても判定の範囲が空のため手に入らないものです。</>],
+      <div className="table-wrap" tabIndex={0}><table><thead><tr><th>種類</th><th>アイテム</th><th>レア</th><th>確率</th></tr></thead>
+        <tbody>{[...u.drops].sort((a, b) => b.rate - a.rate).map((d) => { const it = itemByNo(d.item); return <tr key={d.item}><td>{d.slot}</td><td><Link href={`/items/${it.id}`}>{it.name}</Link></td><td><Rank r={it.rarity} /></td><td><b>{rate(d.rate)}</b></td></tr> })}</tbody></table></div>
+    ), isNpc ? '酒場でのトレードで手に入ります。敵として倒しても落としません。' : '確率は、敵を1体倒すごとの値です。'],
     ['equip', '装備できるアイテム', u.equip.length === 0 ? <p>装備できるアイテムはありません。</p> : (
       <>{[...equipGroups].map(([c, nos]) => <div key={c}><h3>{c}（{nos.length}種）</h3><div className="chips">{nos.map((no) => <ItemLink key={no} i={itemByNo(no)} />)}</div></div>)}</>
-    ), <>武器・兜・鎧・盾・装飾品を1つずつ装備できます。<Link href="/guide/item-guide#計算のしくみ">装備の計算</Link></>],
+    ), <>武器・兜・鎧・盾・装飾品を1つずつ装備できます。<Link href="/guide/item-guide#装備のしくみ">装備の計算</Link></>],
     ['compat', '相性', (
       <>
         <h3>属性</h3>
@@ -121,6 +112,7 @@ export default async function Page({ params }: Props) {
       </header>
       <Jump list={sections.map(([id, t]) => [id, t])} />
       {sections.map(([id, title, body, note]) => <Section key={id} id={id} title={title} note={note}>{body}</Section>)}
+      <BookNotes list={u.notes.map((n) => <><b>{n.on}</b>：{n.text}</>)} />
       <Pager prev={nb(units[at - 1])} next={nb(units[at + 1])} />
     </>
   )
