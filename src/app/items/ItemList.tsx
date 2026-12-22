@@ -1,0 +1,52 @@
+'use client'
+import Link from 'next/link'
+import { Count, Select, TextFilter } from '@/components/Filter'
+import { Rank } from '@/components/ui'
+import { matches, RANKS } from '@/lib/format'
+import { useFilters } from '@/lib/useFilters'
+
+export type ItemRow = { id: string; inBook: boolean; name: string; cat: string; type: string; rarity: string; get: string[]; effect: string; stats: string; drops: string[]; eq: number[]; hay: string }
+const GET: [string, string][] = [['drop', '敵が落とす'], ['chest', '宝箱'], ['lake', '妖精の湖'], ['trade', '酒場で交換'], ['none', '入手経路なし']]
+
+export function ItemList({ rows, units }: { rows: ItemRow[]; units: [string, string][] }) {
+  const { f, set, reset, dirty, sync } = useFilters({ q: '', cat: '', type: '', rarity: '', get: '', eq: '', sort: '' })
+  const cats = [...new Set(rows.map((r) => r.cat))]
+  const types = [...new Set(rows.filter((r) => !f.cat || r.cat === f.cat).map((r) => r.type))]
+  const list = rows.filter((r) =>
+    matches(r.hay, f.q) && (!f.cat || r.cat === f.cat) && (!f.type || r.type === f.type) && (!f.rarity || r.rarity === f.rarity) && (!f.get || r.get.includes(f.get)) && (!f.eq || r.eq.includes(Number(f.eq))))
+  if (f.sort === 'rare') list.sort((a, b) => RANKS.indexOf(b.rarity) - RANKS.indexOf(a.rarity) || a.id.localeCompare(b.id))
+  return (
+    <>
+      {sync}
+      <div className="filters">
+        <TextFilter value={f.q} placeholder="名前・効果・落とすユニットで絞り込む" onChange={(q) => set({ q })} />
+        <Select label="分類" value={f.cat} options={cats} onChange={(cat) => set({ cat, type: '' })} />
+        <Select label="種類" value={f.type} options={types} onChange={(type) => set({ type })} />
+        <Select label="レア度" value={f.rarity} options={RANKS} onChange={(rarity) => set({ rarity })} />
+        <Select label="入手方法" value={f.get} options={GET} onChange={(get) => set({ get })} />
+        <Select label="装備できるユニット" value={f.eq} options={units} onChange={(eq) => set({ eq })} />
+        <label className="field"><span>並び順</span><select value={f.sort} onChange={(e) => set({ sort: e.target.value })}><option value="">No順</option><option value="rare">レア度が高い順</option></select></label>
+      </div>
+      <Count n={list.length} total={rows.length} unit="種" dirty={dirty} reset={reset} />
+      {list.length === 0 ? <p className="empty">条件に合うアイテムがありません。</p> : (
+        <div className="table-wrap" tabIndex={0}>
+          <table className="list">
+            <thead><tr><th>No</th><th className="sticky">名前</th><th>種類</th><th>レア</th><th>能力値・効果</th><th>落とすユニット</th><th>そのほかの入手方法</th></tr></thead>
+            <tbody>
+              {list.map((r) => (
+                <tr key={r.id}>
+                  <td className="num">{r.inBook ? r.id : '—'}</td>
+                  <th scope="row" className="sticky"><Link href={`/items/${r.id}`} prefetch={false}>{r.name}</Link></th>
+                  <td>{r.type}</td><td className="c"><Rank r={r.rarity} /></td>
+                  <td className="wide">{r.stats && <span className="num">{r.stats}</span>}{r.stats && r.effect && <br />}{r.effect || (!r.stats && '—')}</td>
+                  <td className="wide">{r.drops.slice(0, 3).join('、') || '—'}{r.drops.length > 3 && ` ほか${r.drops.length - 3}体`}</td>
+                  <td>{GET.filter(([k]) => k !== 'drop' && r.get.includes(k)).map(([, l]) => l).join('、') || '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </>
+  )
+}
