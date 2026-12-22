@@ -1,5 +1,7 @@
 /** トップページの更新履歴。新しいものを上に足す */
 export const updates: { date: string; text: string; href?: string; isNew?: boolean }[] = [
+  { date: '2026/12/23', text: '「クラスチェンジアイテムについて」のページを追加しました。', href: '/guide/class-change', isNew: true },
+  { date: '2026/12/23', text: '「ヤミギツネについて」のページを追加しました。', href: '/guide/yamigitsune', isNew: true },
   { date: '2026/12/22', text: '敵の強い攻撃にどれだけ耐えられるかを全ユニットで測り、結果を掲載しました。', href: '/guide/durability-data', isNew: true },
   { date: '2026/12/22', text: '最強ユニット考察の打たれ強さと総合の順位を更新しました。', href: '/guide/ranking-no-doping', isNew: true },
   { date: '2026/12/22', text: '全体攻撃技とレベル10の魔法の、実戦でのダメージを掲載しました。', href: '/guide/battle-data', isNew: true },

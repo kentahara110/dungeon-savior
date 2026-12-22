@@ -13,11 +13,11 @@ export const UnitLink = ({ u }: { u: Pick<Unit, 'id' | 'short'> }) => <Link clas
 export const ItemLink = ({ i }: { i: Pick<Item, 'id' | 'name'> }) => <Link className="chip" href={`/items/${i.id}`}>{i.name}</Link>
 
 export function Crumbs({ path }: { path: [string, string?][] }) {
-  const list: [string, string?][] = [['トップ', '/'], ...path]
+  const list: [string, string?][] = [['HOME', '/'], ...path]
   return (
     <nav className="crumbs" aria-label="現在地">
       {abs('/') && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: href && abs(href) })) })} />}
-      <Link href="/">トップ</Link>
+      <Link href="/">HOME</Link>
       {path.map(([label, href]) => <span key={label}> &gt; {href ? <Link href={href}>{label}</Link> : label}</span>)}
     </nav>
   )

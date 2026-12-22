@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { RichText } from '@/components/RichText'
 import { Crumbs } from '@/components/ui'
-import { guides } from '@/lib/data'
+import { guides, OTHER } from '@/lib/data'
 import { pageMeta } from '@/lib/site'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -17,7 +17,7 @@ export default async function Page({ params }: Props) {
   if (!g) notFound()
   return (
     <>
-      <Crumbs path={[['攻略・解説', '/guide'], [g.title]]} />
+      <Crumbs path={[g.cat === OTHER ? [OTHER, '/guide#other'] : ['解説・考察', '/guide'], [g.title]]} />
       <h1>{g.title}</h1>
       <p className="note">{g.desc}</p>
       {g.dataLink && <p><Link className="chip" href={g.dataLink}>データの一覧を見る</Link></p>}

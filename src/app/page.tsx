@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Search } from '@/components/Search'
 import { Attrs, Section } from '@/components/ui'
-import { guides, items, maps, spells, units } from '@/lib/data'
+import { articles, items, maps, others, spells, units } from '@/lib/data'
 import { GAME, jsonLd, pageMeta, SITE_DESC, SITE_NAME, SITE_URL } from '@/lib/site'
 import { updates } from '@/lib/updates'
 
@@ -16,12 +16,12 @@ export default function Home() {
     ['/skills', '技一覧', `${units.reduce((n, u) => n + u.skills.length, 0)}件`, '威力、命中、効果、使うユニット'],
     ['/spells', '魔法一覧', `${spells.length}種`, '6属性の全魔法と、使えるユニット'],
     ['/maps', 'ダンジョンマップ', `${floors}フロア`, `${maps.length}ダンジョンの全フロア`],
-    ['/guide', '攻略・解説', `${guides.length}ページ`, '相性、状態異常、ランキング、小技、計算式'],
+    ['/guide', '解説・考察', `${articles.length}ページ`, '相性、状態異常、ランキング、計算式'],
   ]
   const want: [string, string][] = [
     ['/items?get=drop', '敵が落とすアイテム'], ['/items?get=lake', '妖精の湖で手に入るアイテム'], ['/items?get=chest', '宝箱に入っているアイテム'], ['/guide/tavern', '酒場で仲間になるユニットの条件'],
     ['/units?trait=magicNull', '魔法を無効化するユニット'], ['/units?trait=physNull', '物理を無効化するユニット'], ['/guide/item-guide', '装備の注意点（無効化100%超え）'],
-    ['/guide/compatibility', '属性・種族の相性表'], ['/guide/tips', 'アイテム増殖などの小技・バグ技'], ['/guide/cheats', 'チートコード'],
+    ['/guide/compatibility', '属性・種族の相性表'], ['/guide/class-change', 'クラスチェンジアイテムの手に入れ方'], ['/guide/tips', 'アイテム増殖などの小技・バグ技'], ['/guide/cheats', 'チートコード'],
   ]
   const top = units.flatMap((u) => u.mentions.filter((m) => m.kind === 'rank' && m.head === '総合最強ランキング' && m.url.startsWith(`${RANKING}#`)).map((m) => ({ u, rank: m.rank! }))).sort((a, b) => a.rank - b.rank).slice(0, 10)
   return (
@@ -45,7 +45,7 @@ export default function Home() {
       <Section id="ranking" title="最強ユニット TOP10" note={<>レベルアップと装備だけで戦う場合の総合ランキングです（ガーディアンは除く）。<Link href={RANKING}>採点の基準と11位以下</Link></>}>
         <div className="table-wrap"><table><thead><tr><th>順位</th><th>ユニット</th><th>種族</th><th>属性</th></tr></thead><tbody>{top.map(({ u, rank }) => <tr key={u.id}><td className="num">{rank}位</td><th scope="row"><Link href={`/units/${u.id}`}>{u.short}</Link></th><td>{u.race}</td><td><Attrs list={u.attrs} /></td></tr>)}</tbody></table></div>
       </Section>
-      <Section id="guides" title="攻略・解説"><dl className="guide-list">{guides.map((g) => <div key={g.slug}><dt><Link href={`/guide/${g.slug}`}>{g.title}</Link></dt><dd>{g.desc}</dd></div>)}</dl></Section>
+      {([['guides', '解説・考察', articles], ['other', 'その他', others]] as const).map(([id, title, list]) => <Section key={id} id={id} title={title}><dl className="guide-list">{list.map((g) => <div key={g.slug}><dt><Link href={`/guide/${g.slug}`}>{g.title}</Link></dt><dd>{g.desc}</dd></div>)}</dl></Section>)}
       <Section id="maps" title="ダンジョンマップ"><ul className="links cols">{maps.map((m) => <li key={m.slug}><Link href={`/maps/${m.slug}`}>{m.name}</Link>（{m.type}）</li>)}</ul></Section>
       <Section id="about" title="ダンジョンセイバーとは">
         <p>「ダンジョンセイバー」（DUNGEON SAVIOR）は、2000年8月4日にJ・ウイングから発売された、ゲームボーイカラー用のロールプレイングゲームです。属性や種族の違うユニットを集めて部隊を作り、レベルを上げて戦います。</p>

@@ -2,15 +2,15 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-export const NAV: [string, string][] = [['/units', 'ユニット'], ['/items', 'アイテム'], ['/skills', '技'], ['/spells', '魔法'], ['/maps', 'マップ'], ['/guide', '攻略・解説']]
+export const NAV: [string, string][] = [['/units', 'ユニット'], ['/items', 'アイテム'], ['/skills', '技'], ['/spells', '魔法'], ['/maps', 'マップ'], ['/guide', '解説・考察']]
 
 /** variant="side" は左のメニュー、"bar" はスマートフォンで上に出す横並びのメニュー */
 export function Nav({ variant }: { variant: 'side' | 'bar' }) {
   const path = usePathname()
   return (
     <nav className={`nav nav-${variant}`} aria-label="メインメニュー">
-      {variant === 'side' && <Link href="/" aria-current={path === '/' ? 'page' : undefined}>トップページ</Link>}
-      {NAV.map(([href, label]) => <Link key={href} href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</Link>)}
+      {variant === 'side' && <Link href="/" aria-current={path === '/' ? 'page' : undefined}>HOME</Link>}
+      {NAV.filter(([href]) => variant === 'bar' || href !== '/guide').map(([href, label]) => <Link key={href} href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</Link>)}
     </nav>
   )
 }

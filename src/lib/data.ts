@@ -16,3 +16,7 @@ const unitMap = new Map(units.map((u) => [u.id, u]))
 const itemMap = new Map(items.map((i) => [i.no, i]))
 export const unitById = (id: string) => unitMap.get(id)!
 export const itemByNo = (no: number) => itemMap.get(no)!
+/** サイドメニューなどで「その他」に分けるページの分類名 */
+export const OTHER = 'その他'
+export const articles = guides.filter((g) => g.cat !== OTHER)
+export const others = guides.filter((g) => g.cat === OTHER)
