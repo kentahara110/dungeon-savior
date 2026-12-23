@@ -27,10 +27,10 @@ export default function Home() {
   return (
     <>
       {SITE_URL && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
-        '@type': 'WebSite', name: SITE_NAME, alternateName: ['ダンジョンセイバー攻略データベース', 'サージの研究室', 'ダンジョンセイバー攻略'], url: `${SITE_URL}/`, inLanguage: 'ja', description: SITE_DESC,
+        '@type': 'WebSite', name: SITE_NAME, alternateName: ['ダンジョンセイバー攻略'], url: `${SITE_URL}/`, inLanguage: 'ja', description: SITE_DESC,
         about: { '@type': 'VideoGame', name: GAME, alternateName: 'DUNGEON SAVIOR', gamePlatform: 'Game Boy Color', genre: 'ロールプレイングゲーム', datePublished: '2000-08-04', publisher: { '@type': 'Organization', name: 'J・ウイング' } },
       })} />}
-      <h1><span className="nb">ダンジョンセイバー</span><span className="nb">攻略データベース</span> <span className="nb">- サージの研究室</span></h1>
+      <h1><span className="nb">ダンジョンセイバー</span><span className="nb">攻略データベース</span></h1>
       <div className="welcome">
         <p>ゲームボーイカラーのRPG「<strong>ダンジョンセイバー</strong>」の攻略サイトへようこそ。全ユニット・全アイテムのデータを検索できます。</p>
         <Search variant="hero" />
