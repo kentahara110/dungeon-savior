@@ -37,6 +37,9 @@ export default function Home() {
         <Search variant="hero" />
         <VisitCount />
       </div>
+      <div className="walk"><div className="walkers">
+        {([['maryllis', 'マリリス'], ['serge', 'サージ']] as const).map(([file, name]) => <img key={file} src={`/walk/${file}-right-x4.gif`} width={64} height={64} alt={`歩く${name}`} title={name} />)}
+      </div></div>
       <Section id="about" title="ダンジョンセイバーとは">
         <p>「ダンジョンセイバー」（DUNGEON SAVIOR）は、2000年8月4日にJ・ウイングから発売された、ゲームボーイカラー用のロールプレイングゲームです。属性や種族の違うユニットを集めて部隊を作り、レベルを上げて戦います。</p>
         <p>このサイトでは、{units.length}体のユニットの能力と技、{items.length}種のアイテムの効果と入手方法、{maps.length}ダンジョン{floors}フロアのマップを調べられます。</p>

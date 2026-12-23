@@ -57,6 +57,10 @@ input[type=search], select { width: 100%; min-height: 38px; padding: 6px 10px; b
 /* HOME */
 .nb { display: inline-block; }
 .welcome { padding: 10px 16px 14px; border: 4px double #b7a05e; background: #fff8dc; }
+/* 昔の marquee のように、2人が画面を横切る */
+.walk { container-type: inline-size; height: 88px; margin-top: 12px; overflow: hidden; border: 3px ridge #b7a05e; background: linear-gradient(#cfe9f7 0 58px, #9cc75a 58px 62px, #c6dc8c 62px); }
+.walkers { display: flex; gap: 14px; width: 142px; margin: 14px auto 0; } .walkers img { image-rendering: pixelated; }
+@media (prefers-reduced-motion: no-preference) { .walkers { margin-left: 0; animation: walk 16s linear infinite; } } @keyframes walk { from { transform: translateX(-150px); } to { transform: translateX(100cqw); } }
 .contents th a { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 1.05rem; } .contents td { vertical-align: middle !important; }
 .links { list-style: none; margin: 0; padding: 0; } .links li { padding: 4px 0; } .links li::before { content: "■"; color: var(--red); font-size: .75em; margin-right: .5em; } .links.cols { columns: 260px; }
 .updates, .guide-list { margin: 0; } .updates div, .guide-list div { padding: 5px 0; border-bottom: 1px dotted var(--lo); } .updates dt { font: .9rem var(--retro); color: var(--muted); } .updates dd, .guide-list dd { margin: 0 0 0 1em; } .guide-list dt { font-weight: 700; } .guide-list dt::before { content: "■"; color: var(--red); font-size: .75em; margin-right: .5em; } .guide-list dd { font-size: .92rem; }
