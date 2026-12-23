@@ -51,7 +51,7 @@ export default async function Page({ params }: Props) {
   ), boosted.length > 0 && <>増える値は、装備するユニットの成長ランクで変わります。右側は成長ランクごとの増加量です。<Link href="/guide/item-guide#装備の数値は成長率と掛け算される">計算のしくみ</Link></>])
   sections.push(['get', '入手方法', (
     <>
-      {i.unobtainable && <div className="callout"><b>通常のプレイでは手に入りません。</b><br /><Link href="/guide/cheats">チートコード</Link>を使うと、敵に落とさせることができます。</div>}
+      {i.unobtainable && <div className="callout"><b>通常のプレイでは手に入りません。</b><br />ドロップするように直すコードを、<Link href="/guide/cheats">チートコード</Link>のページに載せています。</div>}
       <h3>落とすユニット{i.drops.length > 0 && `（${i.drops.length}体）`}</h3>
       {i.drops.length === 0 ? <p>このアイテムを落とすユニットはいません。</p> : (
         <div className="table-wrap" tabIndex={0}><table><thead><tr><th>No</th><th>ユニット</th><th>種族</th><th>確率</th></tr></thead>
