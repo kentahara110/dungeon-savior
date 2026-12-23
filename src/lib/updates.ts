@@ -1,5 +1,6 @@
 /** トップページの更新履歴。新しいものを上に足す */
 export const updates: { date: string; text: string; href?: string; isNew?: boolean }[] = [
+  { date: '2026/12/23', text: '「ユニットの能力と特性」に、リーダー特性の全種類の解説と、持っているユニットの一覧を追加しました。', href: '/guide/unit-guide#リーダー特性', isNew: true },
   { date: '2026/12/23', text: 'サイト名を「ダンジョンセイバー攻略データベース - サージの研究室」に変えました。スマートフォンでも、表を横にスクロールせずに見られます。', isNew: true },
   { date: '2026/12/23', text: '「敵のレベルについて」のページを追加しました。', href: '/guide/enemy-level', isNew: true },
   { date: '2026/12/23', text: '「レベルと能力値の上限」のページを追加しました。', href: '/guide/level-limit', isNew: true },

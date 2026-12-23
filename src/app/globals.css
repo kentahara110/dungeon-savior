@@ -124,7 +124,7 @@ thead .sorted { background: var(--red); }
   .table-wrap .stack tbody .name { flex: 1 1 60%; align-content: center; font-weight: 700; background: #f8e3a8; } .table-wrap .stack tbody .k { flex: 0 0 auto; background: #f8e3a8; } .table-wrap .stack tbody .name:first-child { flex-basis: 100%; }
   .table-wrap .stack tbody .long { flex-basis: 100%; } .table-wrap .stack.units tbody .stat { flex: 1 0 11.1%; padding: 3px 1px; text-align: center; } .units .stat .rank { min-width: 26px; }
   .table-wrap .fit th, .table-wrap .fit td { padding: 5px; } .fit { font-size: .82rem; } .fit thead th { font-size: .78rem; } .growth .rank { min-width: 22px; padding-inline: 2px; }
-  .matrix { font-size: .64rem; } .table-wrap .matrix th, .table-wrap .matrix td { padding: 4px 0; border-width: 0 1px 1px 0; } .table-wrap .matrix thead th { font-size: .66rem; line-height: 1; overflow-wrap: normal; } .matrix thead th:first-child { width: 4.6em; writing-mode: horizontal-tb; white-space: normal; line-height: 1.3; } .table-wrap .matrix td:first-child { padding-left: 2px; }
+  .matrix { font-size: .64rem; } .matrix .short { white-space: normal; } .table-wrap .matrix th, .table-wrap .matrix td { padding: 4px 0; border-width: 0 1px 1px 0; } .table-wrap .matrix thead th { font-size: .66rem; line-height: 1; overflow-wrap: normal; } .matrix thead th:first-child { width: 4.6em; writing-mode: horizontal-tb; white-space: normal; line-height: 1.3; } .table-wrap .matrix td:first-child { padding-left: 2px; }
 }
 
 @container (max-width: 312px) { .fit .short { white-space: normal; } .table-wrap .fit :is(th, td) { padding: 4px 2px; } }

@@ -56,7 +56,7 @@ export default async function Page({ params }: Props) {
           <details open={u.commands.units.length <= 12}><summary>対象の{u.commands.units.length}体</summary><div className="chips">{u.commands.units.map((id) => <UnitLink key={id} u={unitById(id)} />)}</div></details></>}
         {u.commandedBy.length > 0 && <><h3>指揮官効果を受けられるリーダー</h3><div className="chips">{u.commandedBy.map((c) => <Link key={c.id} className="chip" href={`/units/${c.id}`}>{unitById(c.id).short}<small>{c.times}回分</small></Link>)}</div></>}
       </>
-    ), <Link href="/guide/unit-guide#隠し能力">隠し能力と特性の説明</Link>],
+    ), <><Link href="/guide/unit-guide#隠し能力">隠し能力の説明</Link>　<Link href="/guide/unit-guide#リーダー特性">リーダー特性の説明</Link></>],
     ['skills', '技', (
       <div className="skills">
         {u.skills.map((s) => (
