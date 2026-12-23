@@ -1,5 +1,6 @@
 /** トップページの更新履歴。新しいものを上に足す */
 export const updates: { date: string; text: string; href?: string; isNew?: boolean }[] = [
+  { date: '2026/12/23', text: '「敵のレベルについて」のページを追加しました。', href: '/guide/enemy-level', isNew: true },
   { date: '2026/12/23', text: '「レベルと能力値の上限」のページを追加しました。', href: '/guide/level-limit', isNew: true },
   { date: '2026/12/23', text: '「能力ランクアップ妖精について」のページを追加しました。', href: '/guide/growth-fairies', isNew: true },
   { date: '2026/12/23', text: 'クラスチェンジアイテムがドロップしない原因の解説を追加しました。', href: '/guide/class-change', isNew: true },
