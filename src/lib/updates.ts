@@ -1,5 +1,6 @@
 /** トップページの更新履歴。新しいものを上に足す */
 export const updates: { date: string; text: string; href?: string; isNew?: boolean }[] = [
+  { date: '2026/12/23', text: '「最強部隊考察」と「理論値最強部隊考察」のページを追加しました。いちばん強い6体の組み合わせと、装備、戦い方の解説です。', href: '/guide/strongest-party', isNew: true },
   { date: '2026/12/23', text: 'ダンジョンマップの記号に、地形効果のある置物（じゃしんぞう、めがみぞう、ほのおのさいだん）の説明を付けました。', href: '/guide/terrain#地形効果のある置物', isNew: true },
   { date: '2026/12/23', text: '「酒場で交換したいアイテム」のページを追加しました。優先して手に入れたいアイテムと、支払いに使うアイテムの解説です。', href: '/guide/tavern-trade', isNew: true },
   { date: '2026/12/23', text: '「説明と違う実際の仕様」のページを追加しました。ゲーム内の説明や攻略本と、実際の働きが違うところのまとめです。', href: '/guide/true-specs', isNew: true },
