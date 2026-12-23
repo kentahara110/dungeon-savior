@@ -1,5 +1,4 @@
 'use client'
-import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 let asked: Promise<number | null> | null = null
@@ -16,12 +15,11 @@ function visit() {
   })()
 }
 
-/** アクセスカウンター。HOMEでは本文に、ほかのページではメニューの下に出す。番号を取れないときは何も出さない */
-export function VisitCount({ side }: { side?: boolean }) {
-  const home = usePathname() === '/'
+/** アクセスカウンター。全ページのメニューの下とフッターに出す（数えるのは1回だけ）。番号を取れないときは何も出さない */
+export function VisitCount() {
   const [n, setN] = useState<number | null>(null)
   useEffect(() => { let on = true; visit().then((v) => on && setN(v)); return () => { on = false } }, [])
-  if (!n || (side && home)) return null
+  if (!n) return null
   return (
     <p className="visits"><span className="nb">あなたは</span>{' '}
       <span className="digits" role="img" aria-label={String(n)}>{[...String(n).padStart(6, '0')].map((d, i) => <span key={i}>{d}</span>)}</span>{' '}

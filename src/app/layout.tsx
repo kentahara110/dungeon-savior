@@ -36,11 +36,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <GuideNav list={links(articles)} />
               <p className="side-title">その他</p>
               <GuideNav list={links(others)} />
-              <VisitCount side />
+              <VisitCount />
             </aside>
             <main id="main">{children}</main>
           </div>
           <footer className="site-footer">
+            <VisitCount />
             <p><a href="#top">▲ページの先頭へ</a>　｜　<Link href="/">HOMEに戻る</Link></p>
             <p>「ダンジョンセイバー」の非公式ファンサイトです。</p>
             <p className="copyright">管理人：マリリスのおにいちゃん<br />© 2026 マリリスのおにいちゃん All rights reserved.</p>

@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { Search } from '@/components/Search'
 import { Attrs, Section } from '@/components/ui'
-import { VisitCount } from '@/components/VisitCount'
 import { articles, items, maps, others, spells, units } from '@/lib/data'
 import { GAME, jsonLd, pageMeta, SITE_DESC, SITE_NAME, SITE_URL } from '@/lib/site'
 import { updates } from '@/lib/updates'
@@ -35,7 +34,6 @@ export default function Home() {
       <div className="welcome">
         <p>ゲームボーイカラーのRPG「<strong>ダンジョンセイバー</strong>」の攻略サイトへようこそ。全ユニット・全アイテムのデータを検索できます。</p>
         <Search variant="hero" />
-        <VisitCount />
       </div>
       <div className="walk"><div className="walkers">
         {([['maryllis', 'マリリス'], ['serge', 'サージ']] as const).map(([file, name]) => <img key={file} src={`/walk/${file}-right-x4.gif`} width={64} height={64} alt={`歩く${name}`} title={name} />)}
