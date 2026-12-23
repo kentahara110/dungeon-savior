@@ -109,7 +109,7 @@ summary { cursor: pointer; padding: 4px 0; } details > summary { color: var(--mu
 .table-wrap { container-type: inline-size; margin: 10px 0; border: 3px outset #d8c993; background: var(--panel); }
 table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .9rem; line-height: 1.5; }
 .table-wrap th, .table-wrap td { padding: 7px 10px; text-align: left; border: 1px solid; border-color: #fff #cbbd93 #cbbd93 #fff; vertical-align: top; } .table-wrap tbody th { background: #f8efd3; } .table-wrap tbody tr:nth-child(even) > td { background: #faf4e0; }
-thead th { background: var(--navy2); color: #fff; font-size: .85rem; } tbody th { font-weight: 600; }
+thead th { background: var(--navy2); color: #fff; font-size: .85rem; } thead th a, thead th a:visited { color: inherit; } thead th a:hover { color: #c00000; } tbody th { font-weight: 600; }
 .table-wrap .ta-center, .table-wrap .c { text-align: center; } .table-wrap .ta-right { text-align: right; } .num { font-variant-numeric: tabular-nums; }
 .list td.num, .list td.c, thead .nw { white-space: nowrap; } .list .wide { width: 34%; } .list th small { display: block; font-weight: 400; }
 .table-wrap.table-wrap tbody tr:hover > * { background: var(--accent-bg); } .list .name { min-width: 7.5em; } .list .name a { display: inline-block; padding: 1px 0; }
