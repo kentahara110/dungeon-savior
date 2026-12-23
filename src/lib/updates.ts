@@ -1,5 +1,6 @@
 /** トップページの更新履歴。新しいものを上に足す */
 export const updates: { date: string; text: string; href?: string; isNew?: boolean }[] = [
+  { date: '2026/12/23', text: '「能力ランクアップ妖精について」のページを追加しました。', href: '/guide/growth-fairies', isNew: true },
   { date: '2026/12/23', text: 'クラスチェンジアイテムがドロップしない原因の解説を追加しました。', href: '/guide/class-change', isNew: true },
   { date: '2026/12/23', text: 'ヤミギツネが出現しない原因の解説を追加しました。', href: '/guide/yamigitsune', isNew: true },
   { date: '2026/12/23', text: 'チートコードのページを、バグで手に入らないアイテムとヤミギツネの修正コードだけにしました。', href: '/guide/cheats', isNew: true },
