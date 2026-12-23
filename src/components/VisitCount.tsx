@@ -1,16 +1,30 @@
 'use client'
+import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
-/** この端末から何回目の訪問かを表示する。回数はブラウザーの中だけに保存し、どこにも送らない */
-export function VisitCount() {
-  const [n, setN] = useState<number | null>(null)
-  useEffect(() => {
+let asked: Promise<number | null> | null = null
+/** 同じ人がページを移動しても増えないように、ブラウザーを開いている間は最初の番号を使い続ける */
+function visit() {
+  return asked ??= (async () => {
     try {
-      let count = Number(localStorage.getItem('visits')) || 0
-      if (!sessionStorage.getItem('visited')) { count += 1; localStorage.setItem('visits', String(count)); sessionStorage.setItem('visited', '1') }
-      setN(Math.max(count, 1))
-    } catch { /* 保存できない設定のブラウザーでは表示しない */ }
-  }, [])
-  if (n === null) return null
-  return <p className="visits">あなたの訪問は<br /><span className="digits">{String(n).padStart(5, '0')}</span> 回目です</p>
+      const saved = Number(sessionStorage.getItem('visitor'))
+      if (saved) return saved
+      const { n } = await (await fetch('/api/visits', { method: 'POST' })).json()
+      if (n) sessionStorage.setItem('visitor', String(n))
+      return n
+    } catch { return null }
+  })()
+}
+
+/** アクセスカウンター。HOMEでは本文に、ほかのページではメニューの下に出す。番号を取れないときは何も出さない */
+export function VisitCount({ side }: { side?: boolean }) {
+  const home = usePathname() === '/'
+  const [n, setN] = useState<number | null>(null)
+  useEffect(() => { let on = true; visit().then((v) => on && setN(v)); return () => { on = false } }, [])
+  if (!n || (side && home)) return null
+  return (
+    <p className="visits"><span className="nb">あなたは</span>{' '}
+      <span className="digits" role="img" aria-label={String(n)}>{[...String(n).padStart(6, '0')].map((d, i) => <span key={i}>{d}</span>)}</span>{' '}
+      <span className="nb">人目の訪問者です</span></p>
+  )
 }

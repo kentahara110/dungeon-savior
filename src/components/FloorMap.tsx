@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react'
+
 type Cell = { cls: string; icon: string; label: string }
 const FIXED: Record<string, Cell> = {
   '.': { cls: 'floor', icon: '', label: '床' }, '###': { cls: 'wall', icon: '', label: '壁' }, '~~~': { cls: 'river', icon: '', label: '川・水' }, '%%%': { cls: 'dark', icon: '', label: 'ダークゾーン' },
@@ -26,8 +28,8 @@ export function Legend({ cells }: { cells: Set<string> }) {
 }
 export function FloorMap({ rows }: { rows: string[][] }) {
   return (
-    <div className="map-wrap" tabIndex={0}>
-      <table className="floormap">
+    <div className="map-wrap">
+      <table className="floormap" style={{ '--cols': rows[0].length } as CSSProperties}>
         <thead><tr><td />{rows[0].map((_, i) => <th key={i} scope="col">{i + 1}</th>)}</tr></thead>
         <tbody>{rows.map((r, y) => <tr key={y}><th scope="row">{y + 1}</th>{r.map((c, x) => { const v = cell(c); return <td key={x} className={`cell ${v.cls}`} title={v.cls === 'floor' || v.cls === 'wall' ? undefined : v.label}>{v.icon}</td> })}</tr>)}</tbody>
       </table>

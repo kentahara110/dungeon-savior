@@ -29,18 +29,18 @@ export function ItemList({ rows, units }: { rows: ItemRow[]; units: [string, str
       </div>
       <Count n={list.length} total={rows.length} unit="種" dirty={dirty} reset={reset} />
       {list.length === 0 ? <p className="empty">条件に合うアイテムがありません。</p> : (
-        <div className="table-wrap" tabIndex={0}>
-          <table className="list">
-            <thead><tr><th>No</th><th className="sticky">名前</th><th>種類</th><th>レア</th><th>能力値・効果</th><th>落とすユニット</th><th>そのほかの入手方法</th></tr></thead>
+        <div className="table-wrap">
+          <table className="list stack">
+            <thead><tr><th>No</th><th>名前</th><th>種類</th><th>レア</th><th>能力値・効果</th><th>落とすユニット</th><th>そのほかの入手方法</th></tr></thead>
             <tbody>
               {list.map((r) => (
                 <tr key={r.id}>
-                  <td className="num">{r.inBook ? r.id : '—'}</td>
-                  <th scope="row" className="sticky"><Link href={`/items/${r.id}`} prefetch={false}>{r.name}</Link></th>
-                  <td>{r.type}</td><td className="c"><Rank r={r.rarity} /></td>
-                  <td className="wide">{r.stats && <span className="num">{r.stats}</span>}{r.stats && r.effect && <br />}{r.effect || (!r.stats && '—')}</td>
-                  <td className="wide">{r.drops.slice(0, 3).join('、') || '—'}{r.drops.length > 3 && ` ほか${r.drops.length - 3}体`}</td>
-                  <td>{GET.filter(([k]) => k !== 'drop' && r.get.includes(k)).map(([, l]) => l).join('、') || '—'}</td>
+                  <td className="num k" data-l="No">{r.inBook ? r.id : '—'}</td>
+                  <th scope="row" className="name"><Link href={`/items/${r.id}`} prefetch={false}>{r.name}</Link></th>
+                  <td data-l="種類">{r.type}</td><td className="c" data-l="レア"><Rank r={r.rarity} /></td>
+                  <td className="wide long" data-l="効果">{r.stats && <span className="num">{r.stats}</span>}{r.stats && r.effect && <br />}{r.effect || (!r.stats && '—')}</td>
+                  <td className="wide long" data-l="落とすユニット">{r.drops.slice(0, 3).join('、') || '—'}{r.drops.length > 3 && ` ほか${r.drops.length - 3}体`}</td>
+                  <td className="long" data-l="そのほか">{GET.filter(([k]) => k !== 'drop' && r.get.includes(k)).map(([, l]) => l).join('、') || '—'}</td>
                 </tr>
               ))}
             </tbody>

@@ -77,10 +77,10 @@ export default async function Page({ params }: Props) {
       ))}</>
     ), usable.length > 0 && 'ST（魔法）が25上がるごとに、使えるレベルが1上がります。'],
     [ 'drops', isNpc ? '交換でもらえるアイテム' : 'ドロップアイテム', isNpc ? (
-      <div className="table-wrap" tabIndex={0}><table><thead><tr><th>種類</th><th>アイテム</th><th>レア</th></tr></thead>
+      <div className="table-wrap"><table className="fit"><thead><tr><th>種類</th><th>アイテム</th><th>レア</th></tr></thead>
         <tbody>{u.trades.map((t) => <tr key={t.slot}><td>{t.slot}</td><td>{t.item ? <Link href={`/items/${itemByNo(t.item).id}`}>{itemByNo(t.item).name}</Link> : <>{t.label}<small className="note">（アイテム一覧にない名前です）</small></>}</td><td>{t.item ? <Rank r={itemByNo(t.item).rarity} /> : '—'}</td></tr>)}</tbody></table></div>
     ) : u.drops.length === 0 ? <p>落とすアイテムはありません。</p> : (
-      <div className="table-wrap" tabIndex={0}><table><thead><tr><th>種類</th><th>アイテム</th><th>レア</th><th>確率</th></tr></thead>
+      <div className="table-wrap"><table className="fit"><thead><tr><th>種類</th><th>アイテム</th><th>レア</th><th>確率</th></tr></thead>
         <tbody>{[...u.drops].sort((a, b) => b.rate - a.rate).map((d) => { const it = itemByNo(d.item); return <tr key={d.item}><td>{d.slot}</td><td><Link href={`/items/${it.id}`}>{it.name}</Link></td><td><Rank r={it.rarity} /></td><td><b>{rate(d.rate)}</b></td></tr> })}</tbody></table></div>
     ), isNpc ? '酒場でのトレードで手に入ります。敵として倒しても落としません。' : '確率は、敵を1体倒すごとの値です。'],
     ['equip', '装備できるアイテム', u.equip.length === 0 ? <p>装備できるアイテムはありません。</p> : (

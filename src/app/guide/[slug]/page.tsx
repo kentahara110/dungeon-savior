@@ -21,7 +21,7 @@ export default async function Page({ params }: Props) {
       <h1>{g.title}</h1>
       <p className="note">{g.desc}</p>
       {g.dataLink && <p><Link className="chip" href={g.dataLink}>データの一覧を見る</Link></p>}
-      <div className={g.toc.length > 2 ? 'with-toc' : ''}>
+      <div className={g.toc.length <= 2 ? undefined : g.html.includes('class="stack dense"') ? 'toc-top' : 'with-toc'}>
         {g.toc.length > 2 && <details className="toc" open><summary>目次</summary><ul>{g.toc.map((h) => <li key={h.id} className={`d${h.depth}`}><a href={`#${encodeURIComponent(h.id)}`}>{h.text}</a></li>)}</ul></details>}
         <RichText className="prose" html={g.html} />
       </div>

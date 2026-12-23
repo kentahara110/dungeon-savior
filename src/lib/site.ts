@@ -10,7 +10,7 @@ const raw = process.env.NEXT_PUBLIC_SITE_URL || process.env.VERCEL_PROJECT_PRODU
 export const SITE_URL = raw ? new URL(/^https?:\/\//.test(raw) ? raw : `https://${raw}`).origin : null
 
 export const GAME = 'ダンジョンセイバー'
-export const SITE_NAME = 'ダンジョンセイバー攻略データベース'
+export const SITE_NAME = 'ダンジョンセイバー攻略データベース - サージの研究室'
 export const SITE_DESC = 'ゲームボーイカラー「ダンジョンセイバー」（DUNGEON SAVIOR）の攻略サイト。全ユニットと全アイテムのデータ、敵が落とすアイテムと確率、技・魔法の効果、相性表、全ダンジョンマップ、裏技・バグ技を掲載しています。'
 export const abs = (path: string) => (SITE_URL ? `${SITE_URL}${path === '/' ? '' : path}` : undefined)
 

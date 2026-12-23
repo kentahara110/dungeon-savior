@@ -35,16 +35,16 @@ export function UnitList({ rows }: { rows: UnitRow[] }) {
       </div>
       <Count n={list.length} total={rows.length} unit="体" dirty={dirty} reset={reset} />
       {list.length === 0 ? <p className="empty">条件に合うユニットがいません。</p> : (
-        <div className="table-wrap" tabIndex={0}>
-          <table className="list">
-            <thead><tr><th>No</th><th className="sticky">名前</th><th>種族</th><th>属性</th><th>ランク</th>{STATS.map((s) => <th key={s} className={s === f.sort ? 'sorted' : ''}>{s}</th>)}</tr></thead>
+        <div className="table-wrap">
+          <table className="list stack dense units">
+            <thead><tr><th>No</th><th>名前</th><th>種族</th><th>属性</th><th>ランク</th>{STATS.map((s) => <th key={s} className={s === f.sort ? 'sorted' : ''}>{s}</th>)}</tr></thead>
             <tbody>
               {list.map((r) => (
                 <tr key={r.id}>
-                  <td className="num">{r.id}</td>
-                  <th scope="row" className="sticky"><Link href={`/units/${r.id}`} prefetch={false}>{r.short}</Link>{r.title && <small>{r.title}</small>}</th>
-                  <td>{r.race}</td><td><Attrs list={r.attrs} /></td><td className="c">{r.rank}</td>
-                  {r.g.map((g, i) => <td key={i} className="c"><Rank r={g} /></td>)}
+                  <td className="num k" data-l="No">{r.id}</td>
+                  <th scope="row" className="name"><Link href={`/units/${r.id}`} prefetch={false}>{r.short}</Link>{r.title && <small>{r.title}</small>}</th>
+                  <td data-l="種族">{r.race}</td><td data-l="属性"><Attrs list={r.attrs} /></td><td className="c" data-l="ランク">{r.rank}</td>
+                  {r.g.map((g, i) => <td key={i} className="c stat" data-l={STATS[i]}><Rank r={g} /></td>)}
                 </tr>
               ))}
             </tbody>

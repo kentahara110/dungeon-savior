@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <GuideNav list={links(articles)} />
               <p className="side-title">その他</p>
               <GuideNav list={links(others)} />
-              <VisitCount />
+              <VisitCount side />
             </aside>
             <main id="main">{children}</main>
           </div>

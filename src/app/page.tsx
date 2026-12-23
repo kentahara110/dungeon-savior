@@ -1,11 +1,12 @@
 import Link from 'next/link'
 import { Search } from '@/components/Search'
 import { Attrs, Section } from '@/components/ui'
+import { VisitCount } from '@/components/VisitCount'
 import { articles, items, maps, others, spells, units } from '@/lib/data'
 import { GAME, jsonLd, pageMeta, SITE_DESC, SITE_NAME, SITE_URL } from '@/lib/site'
 import { updates } from '@/lib/updates'
 
-export const metadata = pageMeta('/', 'ダンジョンセイバー攻略データベース｜全ユニット・アイテム・マップ', SITE_DESC)
+export const metadata = pageMeta('/', SITE_NAME, SITE_DESC)
 
 const RANKING = '/guide/ranking-no-doping'
 export default function Home() {
@@ -27,30 +28,29 @@ export default function Home() {
   return (
     <>
       {SITE_URL && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
-        '@type': 'WebSite', name: SITE_NAME, alternateName: ['ダンジョンセイバー攻略', 'ダンジョンセイバー'], url: `${SITE_URL}/`, inLanguage: 'ja', description: SITE_DESC,
+        '@type': 'WebSite', name: SITE_NAME, alternateName: ['ダンジョンセイバー攻略データベース', 'サージの研究室', 'ダンジョンセイバー攻略'], url: `${SITE_URL}/`, inLanguage: 'ja', description: SITE_DESC,
         about: { '@type': 'VideoGame', name: GAME, alternateName: 'DUNGEON SAVIOR', gamePlatform: 'Game Boy Color', genre: 'ロールプレイングゲーム', datePublished: '2000-08-04', publisher: { '@type': 'Organization', name: 'J・ウイング' } },
       })} />}
-      <h1><span className="nb">ダンジョンセイバー</span><span className="nb">攻略データベース</span></h1>
+      <h1><span className="nb">ダンジョンセイバー</span><span className="nb">攻略データベース</span> <span className="nb">- サージの研究室</span></h1>
       <div className="welcome">
         <p>ゲームボーイカラーのRPG「<strong>ダンジョンセイバー</strong>」の攻略サイトへようこそ。全ユニット・全アイテムのデータを検索できます。</p>
         <Search variant="hero" />
+        <VisitCount />
       </div>
-      <Section id="contents" title="コンテンツ">
-        <div className="table-wrap"><table className="contents"><tbody>{main.map(([href, name, count, desc]) => <tr key={href}><th scope="row"><Link href={href}>{name}</Link></th><td className="num">{count}</td><td>{desc}</td></tr>)}</tbody></table></div>
-      </Section>
-      <div className="home-cols">
-        <Section id="want" title="目的から探す"><ul className="links">{want.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul></Section>
-        <Section id="update" title="更新履歴"><dl className="updates">{updates.map((x) => <div key={x.text}><dt>{x.date}{x.isNew && <em className="new">NEW!</em>}</dt><dd>{x.href ? <Link href={x.href}>{x.text}</Link> : x.text}</dd></div>)}</dl></Section>
-      </div>
-      <Section id="ranking" title="最強ユニット TOP10" note={<>レベルアップと装備だけで戦う場合の総合ランキングです（ガーディアンは除く）。<Link href={RANKING}>採点の基準と11位以下</Link></>}>
-        <div className="table-wrap"><table><thead><tr><th>順位</th><th>ユニット</th><th>種族</th><th>属性</th></tr></thead><tbody>{top.map(({ u, rank }) => <tr key={u.id}><td className="num">{rank}位</td><th scope="row"><Link href={`/units/${u.id}`}>{u.short}</Link></th><td>{u.race}</td><td><Attrs list={u.attrs} /></td></tr>)}</tbody></table></div>
-      </Section>
-      {([['guides', '解説・考察', articles], ['other', 'その他', others]] as const).map(([id, title, list]) => <Section key={id} id={id} title={title}><dl className="guide-list">{list.map((g) => <div key={g.slug}><dt><Link href={`/guide/${g.slug}`}>{g.title}</Link></dt><dd>{g.desc}</dd></div>)}</dl></Section>)}
-      <Section id="maps" title="ダンジョンマップ"><ul className="links cols">{maps.map((m) => <li key={m.slug}><Link href={`/maps/${m.slug}`}>{m.name}</Link>（{m.type}）</li>)}</ul></Section>
       <Section id="about" title="ダンジョンセイバーとは">
         <p>「ダンジョンセイバー」（DUNGEON SAVIOR）は、2000年8月4日にJ・ウイングから発売された、ゲームボーイカラー用のロールプレイングゲームです。属性や種族の違うユニットを集めて部隊を作り、レベルを上げて戦います。</p>
         <p>このサイトでは、{units.length}体のユニットの能力と技、{items.length}種のアイテムの効果と入手方法、{maps.length}ダンジョン{floors}フロアのマップを調べられます。</p>
       </Section>
+      <Section id="update" title="更新履歴"><dl className="updates">{updates.slice(0, 5).map((x) => <div key={x.text}><dt>{x.date}{x.isNew && <em className="new">NEW!</em>}</dt><dd>{x.href ? <Link href={x.href}>{x.text}</Link> : x.text}</dd></div>)}</dl></Section>
+      <Section id="contents" title="コンテンツ">
+        <div className="table-wrap"><table className="contents fit"><tbody>{main.map(([href, name, count, desc]) => <tr key={href}><th scope="row"><Link href={href}>{name}</Link></th><td className="num">{count}</td><td>{desc}</td></tr>)}</tbody></table></div>
+      </Section>
+      <Section id="want" title="目的から探す"><ul className="links cols">{want.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul></Section>
+      <Section id="ranking" title="最強ユニット TOP10" note={<>レベルアップと装備だけで戦う場合の総合ランキングです（ガーディアンは除く）。<Link href={RANKING}>採点の基準と11位以下</Link></>}>
+        <div className="table-wrap"><table className="fit"><thead><tr><th>順位</th><th>ユニット</th><th>種族</th><th>属性</th></tr></thead><tbody>{top.map(({ u, rank }) => <tr key={u.id}><td className="num">{rank}位</td><th scope="row"><Link href={`/units/${u.id}`}>{u.short}</Link></th><td>{u.race}</td><td><Attrs list={u.attrs} /></td></tr>)}</tbody></table></div>
+      </Section>
+      {([['guides', '解説・考察', articles], ['other', 'その他', others]] as const).map(([id, title, list]) => <Section key={id} id={id} title={title}><dl className="guide-list">{list.map((g) => <div key={g.slug}><dt><Link href={`/guide/${g.slug}`}>{g.title}</Link></dt><dd>{g.desc}</dd></div>)}</dl></Section>)}
+      <Section id="maps" title="ダンジョンマップ"><ul className="links cols">{maps.map((m) => <li key={m.slug}><Link href={`/maps/${m.slug}`}>{m.name}</Link>（{m.type}）</li>)}</ul></Section>
     </>
   )
 }

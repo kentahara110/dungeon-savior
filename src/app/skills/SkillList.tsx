@@ -27,11 +27,11 @@ export function SkillList({ rows }: { rows: SkillRow[] }) {
       </div>
       <Count n={list.length} total={rows.length} unit="件" dirty={dirty} reset={reset} />
       {list.length === 0 ? <p className="empty">条件に合う技がありません。</p> : (
-        <div className="table-wrap" tabIndex={0}><table className="list">
-          <thead><tr><th className="sticky">技</th><th>ユニット</th><th>MP</th><th>対象</th><th>位置</th><th>属性</th><th>命中</th><th>倍率</th><th>効果</th></tr></thead>
+        <div className="table-wrap"><table className="list stack dense">
+          <thead><tr><th>技</th><th>ユニット</th><th>MP</th><th>対象</th><th>位置</th><th>属性</th><th>命中</th><th>倍率</th><th>効果</th></tr></thead>
           <tbody>{list.slice(0, n).map((r) => (
-            <tr key={r.unit + r.name}><th scope="row" className="sticky">{r.name}</th><td><Link href={`/units/${r.unit}#skills`} prefetch={false}>{r.short}</Link></td><td className="num">{r.mp}</td><td>{r.target ?? '—'}</td><td>{r.pos}</td><td>{r.attr ?? '—'}</td><td className="num">{r.hit ?? '—'}</td><td className="num">{r.power ?? '—'}</td>
-              <td className="wide">{r.effect}</td></tr>
+            <tr key={r.unit + r.name}><th scope="row" className="name">{r.name}</th><td data-l="ユニット"><Link href={`/units/${r.unit}#skills`} prefetch={false}>{r.short}</Link></td><td className="num" data-l="MP">{r.mp}</td><td data-l="対象">{r.target ?? '—'}</td><td data-l="位置">{r.pos}</td><td data-l="属性">{r.attr ?? '—'}</td><td className="num" data-l="命中">{r.hit ?? '—'}</td><td className="num" data-l="倍率">{r.power ?? '—'}</td>
+              <td className="wide long" data-l="効果">{r.effect}</td></tr>
           ))}</tbody></table></div>
       )}
       {list.length > n && <button type="button" className="more" onClick={() => setMore({ key, n: n + STEP })}>続きを表示（残り{list.length - n}件）</button>}

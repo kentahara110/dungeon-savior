@@ -21,9 +21,9 @@ export function SpellList({ rows }: { rows: SpellRow[] }) {
       </div>
       <Count n={list.length} total={rows.length} unit="種" dirty={dirty} reset={reset} />
       {list.length === 0 ? <p className="empty">条件に合う魔法がありません。</p> : (
-        <div className="table-wrap" tabIndex={0}><table className="list">
-          <thead><tr><th>属性</th><th>Lv</th><th className="sticky">名前</th><th>MP</th><th>系統</th><th>対象</th><th>効果</th><th>使えるユニット</th></tr></thead>
-          <tbody>{list.map((r) => <tr key={r.id}><td><Attr a={r.attr} /></td><td className="num">{r.level}</td><th scope="row" className="sticky"><Link href={`/spells/${r.id}`} prefetch={false}>{r.name}</Link></th><td className="num">{r.mp}</td><td>{r.kind}</td><td>{r.target ?? '—'}</td><td className="wide">{r.effect}</td><td className="num">{r.n}体</td></tr>)}</tbody></table></div>
+        <div className="table-wrap"><table className="list stack">
+          <thead><tr><th>属性</th><th>Lv</th><th>名前</th><th>MP</th><th>系統</th><th>対象</th><th>効果</th><th>使えるユニット</th></tr></thead>
+          <tbody>{list.map((r) => <tr key={r.id}><td className="k"><Attr a={r.attr} /></td><td className="num k" data-l="Lv">{r.level}</td><th scope="row" className="name"><Link href={`/spells/${r.id}`} prefetch={false}>{r.name}</Link></th><td className="num" data-l="MP">{r.mp}</td><td data-l="系統">{r.kind}</td><td data-l="対象">{r.target ?? '—'}</td><td className="wide long" data-l="効果">{r.effect}</td><td className="num" data-l="使えるユニット">{r.n}体</td></tr>)}</tbody></table></div>
       )}
     </>
   )

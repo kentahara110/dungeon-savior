@@ -43,7 +43,7 @@ export default async function Page({ params }: Props) {
   if (s) sections.push(['stats', '能力値', (
     <>
       {boosted.length === 0 ? <p>能力値は変わりません。</p> : (
-        <div className="table-wrap" tabIndex={0}><table><thead><tr><th>能力</th><th>表の数値</th>{RANKS.map((r) => <th key={r} className="ta-center"><Rank r={r} /></th>)}</tr></thead>
+        <div className="table-wrap"><table className="fit growth"><thead><tr><th>能力</th><th>表の数値</th>{RANKS.map((r) => <th key={r} className="ta-center"><Rank r={r} /></th>)}</tr></thead>
           <tbody>{boosted.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td><b>{sign(v!)}</b></td>{RANKS.map((r, n) => <td key={r} className="ta-center num">{sign(v! * (n + 1))}</td>)}</tr>)}</tbody></table></div>
       )}
       <Facts rows={[['属性', i.attr ? [...i.attr].every((a) => (ATTRS as readonly string[]).includes(a)) ? <Attrs key="a" list={[...i.attr]} /> : i.attr : '—']]} />
@@ -54,7 +54,7 @@ export default async function Page({ params }: Props) {
       {i.unobtainable && <div className="callout"><b>通常のプレイでは手に入りません。</b><br />ドロップするように直すコードを、<Link href="/guide/cheats">チートコード</Link>のページに載せています。</div>}
       <h3>落とすユニット{i.drops.length > 0 && `（${i.drops.length}体）`}</h3>
       {i.drops.length === 0 ? <p>このアイテムを落とすユニットはいません。</p> : (
-        <div className="table-wrap" tabIndex={0}><table><thead><tr><th>No</th><th>ユニット</th><th>種族</th><th>確率</th></tr></thead>
+        <div className="table-wrap"><table className="fit"><thead><tr><th>No</th><th>ユニット</th><th>種族</th><th>確率</th></tr></thead>
           <tbody>{i.drops.map((d) => { const u = unitById(d.unit); return <tr key={d.unit}><td className="num">{u.id}</td><td><Link href={`/units/${u.id}#drops`}>{u.short}</Link></td><td>{u.race}</td><td><b>{rate(d.rate)}</b></td></tr> })}</tbody></table></div>
       )}
       <h3>そのほかの入手方法</h3>
