@@ -1,5 +1,6 @@
 /** トップページの更新履歴。新しいものを上に足す */
 export const updates: { date: string; text: string; href?: string; isNew?: boolean }[] = [
+  { date: '2026/12/23', text: '「技・魔法の計算式」に、ランダムに何回も攻撃する技の解説を追加しました。', href: '/guide/skill-guide#ランダムに何回も攻撃する技', isNew: true },
   { date: '2026/12/23', text: '「最強部隊考察」と「理論値最強部隊考察」のページを追加しました。いちばん強い6体の組み合わせと、装備、戦い方の解説です。', href: '/guide/strongest-party', isNew: true },
   { date: '2026/12/23', text: 'ダンジョンマップの記号に、地形効果のある置物（じゃしんぞう、めがみぞう、ほのおのさいだん）の説明を付けました。', href: '/guide/terrain#地形効果のある置物', isNew: true },
   { date: '2026/12/23', text: '「酒場で交換したいアイテム」のページを追加しました。優先して手に入れたいアイテムと、支払いに使うアイテムの解説です。', href: '/guide/tavern-trade', isNew: true },
