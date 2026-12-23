@@ -1,5 +1,6 @@
 /** トップページの更新履歴。新しいものを上に足す */
 export const updates: { date: string; text: string; href?: string; isNew?: boolean }[] = [
+  { date: '2026/12/23', text: '部隊のランク制限を無視できるバグ技と、それを使った最強部隊を追加しました。', href: '/guide/strongest-party#ランク制限を無視した最強部隊（バグ技）', isNew: true },
   { date: '2026/12/23', text: '「最強部隊考察」と「理論値最強部隊考察」を、ストーリー6周目の全部隊と戦わせた結果で書き直しました。装備なしの部隊と、ユニットごとの選んだ理由も載せています。', href: '/guide/strongest-party', isNew: true },
   { date: '2026/12/23', text: '「技・魔法の計算式」に、ランダムに何回も攻撃する技の解説を追加しました。', href: '/guide/skill-guide#ランダムに何回も攻撃する技', isNew: true },
   { date: '2026/12/23', text: 'ダンジョンマップの記号に、地形効果のある置物（じゃしんぞう、めがみぞう、ほのおのさいだん）の説明を付けました。', href: '/guide/terrain#地形効果のある置物', isNew: true },
