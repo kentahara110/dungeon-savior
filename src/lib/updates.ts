@@ -1,5 +1,8 @@
 /** トップページの更新履歴。新しいものを上に足す */
 export const updates: { date: string; text: string; href?: string; isNew?: boolean }[] = [
+  { date: '2026/12/23', text: 'ダンジョンマップの記号に、地形効果のある置物（じゃしんぞう、めがみぞう、ほのおのさいだん）の説明を付けました。', href: '/guide/terrain#地形効果のある置物', isNew: true },
+  { date: '2026/12/23', text: '「酒場で交換したいアイテム」のページを追加しました。優先して手に入れたいアイテムと、支払いに使うアイテムの解説です。', href: '/guide/tavern-trade', isNew: true },
+  { date: '2026/12/23', text: '「説明と違う実際の仕様」のページを追加しました。ゲーム内の説明や攻略本と、実際の働きが違うところのまとめです。', href: '/guide/true-specs', isNew: true },
   { date: '2026/12/23', text: '「ユニットの能力と特性」に、リーダー特性の全種類の解説と、持っているユニットの一覧を追加しました。', href: '/guide/unit-guide#リーダー特性', isNew: true },
   { date: '2026/12/23', text: 'スマートフォンでも、表を横にスクロールせずに見られるようにしました。', isNew: true },
   { date: '2026/12/23', text: '「敵のレベルについて」のページを追加しました。', href: '/guide/enemy-level', isNew: true },

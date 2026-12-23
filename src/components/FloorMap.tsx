@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { CSSProperties } from 'react'
 
 type Cell = { cls: string; icon: string; label: string }
@@ -7,7 +8,7 @@ const FIXED: Record<string, Cell> = {
   '[ ]': { cls: 'door', icon: '扉', label: '扉' }, '[*]': { cls: 'door', icon: '鍵', label: '鍵付きの扉' }, G: { cls: 'boss', icon: 'G', label: 'ガーディアン部隊' },
   '(O)': { cls: 'trap', icon: '穴', label: 'シュート（落とし穴）' }, '(^)': { cls: 'trap', icon: '棘', label: 'ピット（トゲ付きの穴）' }, '(_)': { cls: 'trap', icon: '盥', label: 'たらい' }, '(*)': { cls: 'trap', icon: '爆', label: '爆弾' },
   '(!)': { cls: 'trap', icon: '！', label: 'アラーム' }, '(=)': { cls: 'trap', icon: '跳', label: 'トランポリン' },
-  '[V]': { cls: 'object', icon: '魔', label: '青い魔物の顔の置物' }, '[W]': { cls: 'object', icon: '像', label: '女性の像' }, '[R]': { cls: 'object', icon: '玉', label: '赤い玉の置物' },
+  '[V]': { cls: 'object', icon: '闇', label: 'じゃしんぞう（闇の地形効果）' }, '[W]': { cls: 'object', icon: '光', label: 'めがみぞう（光の地形効果）' }, '[R]': { cls: 'object', icon: '火', label: 'ほのおのさいだん（火の地形効果）' },
 }
 const TRAP: Record<string, [string, string]> = { A: ['矢', '矢'], G: ['毒', 'ガス'], M: ['陣', '魔法陣'], S: ['槍', '槍'] }
 function cell(c: string): Cell {
@@ -19,10 +20,12 @@ function cell(c: string): Cell {
 }
 const ORDER = [...Object.keys(FIXED)]
 export function Legend({ cells }: { cells: Set<string> }) {
+  const terrain = ['[V]', '[W]', '[R]'].some((c) => cells.has(c))
   const list = [...cells].sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99) || a.localeCompare(b))
   return (
     <details className="legend" open><summary>記号の見方</summary>
       <ul>{list.map((c) => { const x = cell(c); return <li key={c}><span className={`cell ${x.cls}`}>{x.icon}</span>{x.label}</li> })}</ul>
+      {terrain && <p className="note">地形効果と同じ属性のユニットは、受けるダメージが0.75倍になります。<Link href="/guide/terrain#地形効果のある置物">地形効果のある置物</Link></p>}
     </details>
   )
 }

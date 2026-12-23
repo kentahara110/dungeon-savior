@@ -22,8 +22,8 @@ export function pageMeta(path: string, title: string, description: string): Meta
     title: { absolute: full },
     description,
     alternates: url ? { canonical: url } : undefined,
-    openGraph: { type: path === '/' ? 'website' : 'article', siteName: SITE_NAME, locale: 'ja_JP', title: full, description, url, images: SITE_URL ? [{ url: `${SITE_URL}/og.png`, width: 1200, height: 630, alt: SITE_NAME }] : undefined },
-    twitter: { card: 'summary_large_image', title: full, description, images: SITE_URL ? [`${SITE_URL}/og.png`] : undefined },
+    openGraph: { type: path === '/' ? 'website' : 'article', siteName: SITE_NAME, locale: 'ja_JP', title: full, description, url, images: SITE_URL ? [{ url: `${SITE_URL}/og.png?v=2`, width: 1200, height: 630, alt: SITE_NAME }] : undefined },
+    twitter: { card: 'summary_large_image', title: full, description, images: SITE_URL ? [`${SITE_URL}/og.png?v=2`] : undefined },
   }
 }
 
