@@ -19,7 +19,7 @@ export default function Home() {
     ['/guide', '解説・考察', `${articles.length}ページ`, '相性、状態異常、ランキング、計算式'],
   ]
   const want: [string, string][] = [
-    ['/items?get=drop', '敵が落とすアイテム'], ['/items?get=lake', '妖精の湖で手に入るアイテム'], ['/items?get=chest', '宝箱に入っているアイテム'], ['/guide/tavern', '酒場で仲間になるユニットの条件'], ['/guide/tavern-trade', '酒場で交換したいアイテム'], ['/guide/strongest-party', '最強の部隊の組み合わせ'],
+    ['/items?get=drop', '敵が落とすアイテム'], ['/items?get=lake', '妖精の湖で手に入るアイテム'], ['/items?get=chest', '宝箱に入っているアイテム'], ['/guide/tavern', '酒場で仲間になるユニットの条件'], ['/guide/tavern-trade', '酒場で交換したいアイテム'], ['/guide/strongest-party', '最強の部隊の組み合わせ'], ['/guide/ten-battles', '6周目の侵攻部隊を1部隊で全部倒す部隊'],
     ['/units?trait=magicNull', '魔法を無効化するユニット'], ['/units?trait=physNull', '物理を無効化するユニット'], ['/guide/item-guide', '装備の注意点（無効化100%超え）'],
     ['/guide/compatibility', '属性・種族の相性表'], ['/guide/true-specs', '説明と実際の働きが違う技やアイテム'], ['/guide/enemy-level', '周回数や難易度ごとの敵のレベル'], ['/guide/growth-fairies', '能力ランクアップ妖精の効果と使いどき'], ['/guide/class-change', 'クラスチェンジアイテムの手に入れ方'], ['/guide/tips', 'アイテム増殖やランク制限の無視などの小技・バグ技'], ['/guide/cheats', 'チートコード'],
   ]
