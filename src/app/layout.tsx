@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { GuideNav, Nav } from '@/components/Nav'
 import { Search } from '@/components/Search'
 import { VisitCount } from '@/components/VisitCount'
-import { articles, others } from '@/lib/data'
+import { guideGroups } from '@/lib/data'
 import { SITE_DESC, SITE_NAME, SITE_URL } from '@/lib/site'
 import './globals.css'
 
@@ -19,8 +19,6 @@ export const metadata: Metadata = {
 }
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, colorScheme: 'light', themeColor: '#1c2452' }
 
-const links = (list: typeof articles) => list.map((g): [string, string] => [`/guide/${g.slug}`, g.title])
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ja" data-scroll-behavior="smooth">
@@ -32,10 +30,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <aside className="side">
               <p className="side-title">データベース</p>
               <Nav variant="side" />
-              <p className="side-title"><Link href="/guide">解説・考察</Link></p>
-              <GuideNav list={links(articles)} />
-              <p className="side-title">その他</p>
-              <GuideNav list={links(others)} />
+              {guideGroups.map(({ id, title, list }) => <Fragment key={id}><p className="side-title"><Link href={`/guide#${id}`}>{title}</Link></p><GuideNav list={list.map((g) => [`/guide/${g.slug}`, g.title])} /></Fragment>)}
               <VisitCount />
             </aside>
             <main id="main">{children}</main>

@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { Crumbs } from '@/components/ui'
-import { guides, OTHER } from '@/lib/data'
+import { guideGroups, guides } from '@/lib/data'
 import { pageMeta } from '@/lib/site'
 
 export const metadata = pageMeta('/guide', '解説・考察', 'ダンジョンセイバーの解説と考察。属性・種族の相性表、状態異常、最強ユニットランキング、酒場ユニットの条件、小技・バグ技、ダメージの計算式。')
@@ -17,8 +17,8 @@ export default function Page() {
     <><Crumbs path={[['解説・考察']]} /><h1>解説・考察</h1>
       <section id="purpose" className="section"><h2>「最強」のページの選び方</h2>
         <dl className="guide-list">{PURPOSE.map(([who, list]) => <div key={who}><dt>{who}</dt>{list.map(([slug, what]) => <dd key={slug}><Link href={`/guide/${slug}`}>{guides.find((g) => g.slug === slug)!.title}</Link>：{what}</dd>)}</div>)}</dl></section>
-      {[...new Set(guides.map((g) => g.cat))].map((cat) => (
-        <section key={cat} id={cat === OTHER ? 'other' : undefined} className="section"><h2>{cat}</h2><div className="cards">{guides.filter((g) => g.cat === cat).map((g) => <Link key={g.slug} className="card" href={`/guide/${g.slug}`}><b>{g.title}</b><span>{g.desc}</span></Link>)}</div></section>
+      {guideGroups.map(({ id, title, list }) => (
+        <section key={id} id={id} className="section"><h2>{title}</h2><div className="cards">{list.map((g) => <Link key={g.slug} className="card" href={`/guide/${g.slug}`}><b>{g.title}</b><span>{g.desc}</span></Link>)}</div></section>
       ))}</>
   )
 }
