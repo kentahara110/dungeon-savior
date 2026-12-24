@@ -1,5 +1,6 @@
 /** トップページの更新履歴。新しいものを上に足す */
 export const updates: { date: string; text: string; href?: string; isNew?: boolean }[] = [
+  { date: '2026/12/24', text: '「10連戦を1部隊で勝ち抜く部隊」に、敵のドロップと酒場の交換で手に入る装備だけで組んだ部隊を追加しました。', href: '/guide/ten-battles#ドロップと酒場の装備だけ', isNew: true },
   { date: '2026/12/24', text: '「10連戦を1部隊で勝ち抜く部隊」のページを追加しました。ストーリー6周目の侵攻部隊を、1部隊だけで回復なしに全部倒すための部隊です。', href: '/guide/ten-battles', isNew: true },
   { date: '2026/12/24', text: '「全ユニット含む最強部隊（おまけ）」のページを追加しました。ガーディアンやオベロン、通常のプレイでは手に入らない装備も使える場合の最強部隊です。', href: '/guide/strongest-party-all', isNew: true },
   { date: '2026/12/23', text: '部隊のランク制限を無視できるバグ技と、それを使った最強部隊を追加しました。', href: '/guide/strongest-party#ランク制限を無視した最強部隊（バグ技）', isNew: true },
