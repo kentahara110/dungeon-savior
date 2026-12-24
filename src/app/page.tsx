@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Search } from '@/components/Search'
+import { Updates } from '@/components/Updates'
 import { Attrs, Section } from '@/components/ui'
 import { articles, items, maps, others, spells, units } from '@/lib/data'
 import { GAME, jsonLd, pageMeta, SITE_DESC, SITE_NAME, SITE_URL } from '@/lib/site'
@@ -15,13 +16,13 @@ export default function Home() {
     ['/items', 'アイテム一覧', `${items.length}種`, '効果、落とすユニットと確率、宝箱、装備できるユニット'],
     ['/skills', '技一覧', `${units.reduce((n, u) => n + u.skills.length, 0)}件`, '威力、命中、効果、使うユニット'],
     ['/spells', '魔法一覧', `${spells.length}種`, '6属性の全魔法と、使えるユニット'],
-    ['/maps', 'ダンジョンマップ', `${floors}フロア`, `${maps.length}ダンジョンの全フロア`],
+    ['/maps', 'ダンジョンマップ', `${floors}フロア`, `${maps.length}マップの全フロア`],
     ['/guide', '解説・考察', `${articles.length}ページ`, '相性、状態異常、ランキング、計算式'],
   ]
   const want: [string, string][] = [
-    ['/items?get=drop', '敵が落とすアイテム'], ['/items?get=lake', '妖精の湖で手に入るアイテム'], ['/items?get=chest', '宝箱に入っているアイテム'], ['/guide/tavern', '酒場で仲間になるユニットの条件'], ['/guide/tavern-trade', '酒場で交換したいアイテム'], ['/guide/strongest-party', '最強の部隊の組み合わせ'], ['/guide/ten-battles', '6周目の侵攻部隊を1部隊で全部倒す部隊'],
+    ['/items?get=drop', '敵が落とすアイテム'], ['/items?get=lake', '妖精の湖で手に入るアイテム'], ['/items?get=chest', '宝箱に入っているアイテム'], ['/guide/terrain', '泉、酒場、宝箱などが現れる条件'], ['/guide/tavern', '酒場で仲間になるユニットの条件'], ['/guide/tavern-trade', '酒場で交換したいアイテム'], ['/guide/strongest-party', '最強の部隊の組み合わせ'], ['/guide/ten-battles', '6周目の侵攻部隊を1部隊で全部倒す部隊'],
     ['/units?trait=magicNull', '魔法を無効化するユニット'], ['/units?trait=physNull', '物理を無効化するユニット'], ['/guide/item-guide', '装備の注意点（無効化100%超え）'],
-    ['/guide/compatibility', '属性・種族の相性表'], ['/guide/true-specs', '説明と実際の働きが違う技やアイテム'], ['/guide/enemy-level', '周回数や難易度ごとの敵のレベル'], ['/guide/growth-fairies', '能力ランクアップ妖精の効果と使いどき'], ['/guide/class-change', 'クラスチェンジアイテムの手に入れ方'], ['/guide/tips', 'アイテム増殖やランク制限の無視などの小技・バグ技'], ['/guide/cheats', 'チートコード'],
+    ['/guide/compatibility', '属性・種族の相性表'], ['/guide/true-specs', '説明と実際の働きが違う技やアイテム'], ['/guide/enemy-level', '周回数や難易度ごとの敵のレベル'], ['/guide/growth-fairies', '能力ランクアップ妖精の効果と使いどき'], ['/guide/class-change', 'クラスチェンジの条件と、専用アイテム'], ['/guide/tips', 'アイテム増殖やランク制限の無視などの小技・バグ技'], ['/guide/cheats', 'チートコード'],
   ]
   const top = units.flatMap((u) => u.mentions.filter((m) => m.kind === 'rank' && m.head === '総合最強ランキング' && m.url.startsWith(`${RANKING}#`)).map((m) => ({ u, rank: m.rank! }))).sort((a, b) => a.rank - b.rank).slice(0, 10)
   return (
@@ -40,9 +41,9 @@ export default function Home() {
       </div></div>
       <Section id="about" title="ダンジョンセイバーとは">
         <p>「ダンジョンセイバー」（DUNGEON SAVIOR）は、2000年8月4日にJ・ウイングから発売された、ゲームボーイカラー用のロールプレイングゲームです。属性や種族の違うユニットを集めて部隊を作り、レベルを上げて戦います。</p>
-        <p>このサイトでは、{units.length}体のユニットの能力と技、{items.length}種のアイテムの効果と入手方法、{maps.length}ダンジョン{floors}フロアのマップを調べられます。</p>
+        <p>このサイトでは、{units.length}体のユニットの能力と技、{items.length}種のアイテムの効果と入手方法、{maps.length}マップ・全{floors}フロアの地図を調べられます。</p>
       </Section>
-      <Section id="update" title="更新履歴"><dl className="updates">{updates.slice(0, 5).map((x) => <div key={x.text}><dt>{x.date}{x.isNew && <em className="new">NEW!</em>}</dt><dd>{x.href ? <Link href={x.href}>{x.text}</Link> : x.text}</dd></div>)}</dl></Section>
+      <Section id="update" title="更新履歴"><Updates list={updates.slice(0, 5)} /><p><Link href="/updates">これまでの更新をすべて見る</Link></p></Section>
       <Section id="contents" title="コンテンツ">
         <div className="table-wrap"><table className="contents fit"><tbody>{main.map(([href, name, count, desc]) => <tr key={href}><th scope="row"><Link href={href}>{name}</Link></th><td className="num">{count}</td><td>{desc}</td></tr>)}</tbody></table></div>
       </Section>

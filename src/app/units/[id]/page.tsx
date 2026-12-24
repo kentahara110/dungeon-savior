@@ -34,6 +34,8 @@ export default async function Page({ params }: Props) {
   for (const no of u.equip) { const c = itemByNo(no).category; equipGroups.set(c, [...(equipGroups.get(c) ?? []), no]) }
   const h = u.hidden
   const isNpc = u.no >= 187 && u.id !== '228'
+  /** ランクはあっても、ふつうは部隊に入れられないユニット */
+  const cannotJoin = u.id === '228' ? '仲間にできない' : u.no <= 12 ? '通常のプレイでは仲間にできない' : null
   const sections: [string, string, ReactNode, ReactNode?][] = [
     ['growth', '能力', (
       <>
@@ -42,10 +44,10 @@ export default async function Page({ params }: Props) {
           ['リーダー', yes(u.leader)], ['物理無効', u.physNull], ['魔法無効', u.magicNull], ['魔法反射', u.magicReflect],
           ['無効にする属性', u.attrNull.length ? <Attrs key="a" list={u.attrNull} /> : '—'], ['状態異常無効', yes(u.statusImmune)], ['飛行', yes(u.flying)], ['水中', yes(u.aquatic)],
           ['HP回復（毎ターン）', u.hpRegen], ['MP回復（毎ターン）', u.mpRegen], ['復活', yes(u.revive)],
-          ['部隊に入れられる数', u.no <= 12 || u.id === '228' ? '—' : LIMIT[u.rank]],
+          ['部隊に入れられる数', cannotJoin ? `—（${cannotJoin}）` : LIMIT[u.rank]],
         ]} />
       </>
-    ), <>英字はレベルアップ時の成長ランク、その下は1レベルごとの上昇値です。<Link href="/guide/unit-guide">くわしい見方</Link></>],
+    ), <>英字はレベルアップ時の成長率、その下は1レベルごとの上昇値です。<Link href="/guide/unit-guide">くわしい見方</Link></>],
     ['hidden', '隠し能力・リーダー特性', (
       <>
         <Facts rows={[
@@ -68,6 +70,17 @@ export default async function Page({ params }: Props) {
             <RichText className="effect" html={s.effectHtml} />
           </article>
         ))}
+        <details className="how-to"><summary>表の見方</summary>
+          <dl>
+            <div><dt>対象</dt><dd>技が当たる相手です。「敵前列ランダム」は、回数の分だけ前列の敵から相手を選び直します。後列の敵には当たりません。</dd></div>
+            <div><dt>位置</dt><dd>「前列」は、使うユニットが前列にいるときだけ使えます。「全」は、後列からも使えます。</dd></div>
+            <div><dt>命中</dt><dd>基本の命中率です。実際の命中率は、これに「判定」の能力の差を足した値です。</dd></div>
+            <div><dt>判定</dt><dd>命中を決めるときに比べる能力です。「自分の能力−相手の能力」の順に書いています。例：「AG−AG/2」は、自分のAGから、相手のAGの半分を引きます。「物」「魔」「特」は、物理・魔法・特殊の略です。「固定」は能力に関係なく表の命中率どおり、「必中」は必ず当たります。</dd></div>
+            <div><dt>計算</dt><dd>ダメージに使う能力です。「物→物」なら、自分のST（物理）と相手のDF（物理）で計算します。</dd></div>
+            <div><dt>倍率</dt><dd>計算したダメージに掛ける数字です。</dd></div>
+          </dl>
+          <p><Link href="/guide/skill-guide">くわしい計算式</Link></p>
+        </details>
       </div>
     ), <Link href="/guide/skill-guide">命中・ダメージの計算</Link>],
     ['magic', '使える魔法', usable.length === 0 ? <p>魔法は使えません。</p> : (
@@ -75,7 +88,7 @@ export default async function Page({ params }: Props) {
         <div key={m.attr}><h3><Attrs list={[m.attr]} /> {m.attr}の魔法 レベル{m.level}まで</h3>
           <div className="chips">{usable.filter((s) => s.attr === m.attr).map((s) => <Link key={s.id} className="chip" href={`/spells/${s.id}`} prefetch={false}><small>Lv{s.level}</small>{s.name}</Link>)}</div></div>
       ))}</>
-    ), usable.length > 0 && 'ST（魔法）が25上がるごとに、使えるレベルが1上がります。'],
+    ), usable.length > 0 && <>ST（魔法）が25上がるごとに、使えるレベルが1上がります。成長率で決まる上限もあります。<Link href="/guide/growth-fairies#使える魔法レベル（まほうのマジカ、まりょくのマジキ）">上限の計算</Link></>],
     [ 'drops', isNpc ? '交換でもらえるアイテム' : 'ドロップアイテム', isNpc ? (
       <div className="table-wrap"><table className="fit"><thead><tr><th>種類</th><th>アイテム</th><th>レア</th></tr></thead>
         <tbody>{u.trades.map((t) => <tr key={t.slot}><td>{t.slot}</td><td>{t.item ? <Link href={`/items/${itemByNo(t.item).id}`}>{itemByNo(t.item).name}</Link> : <>{t.label}<small className="note">（アイテム一覧にない名前です）</small></>}</td><td>{t.item ? <Rank r={itemByNo(t.item).rarity} /> : '—'}</td></tr>)}</tbody></table></div>
@@ -106,7 +119,7 @@ export default async function Page({ params }: Props) {
       <header className="detail-head">
         <p className="note">No.{u.id}{u.title && `　${u.title}`}</p>
         <h1>{u.short}</h1>
-        <p className="tags"><Attrs list={u.attrs} /><Link className="chip" href={`/units?race=${encodeURIComponent(u.race)}`}>{u.race}</Link><span className="chip plain">ランク {u.rank}</span>
+        <p className="tags"><Attrs list={u.attrs} /><Link className="chip" href={`/units?race=${encodeURIComponent(u.race)}`}>{u.race}</Link><span className="chip plain">ランク {u.rank}</span>{cannotJoin && <span className="chip plain">{cannotJoin}</span>}
           {u.magic.map((m) => <a key={m.attr} className={`chip magic-${ATTR_KEY[m.attr]}`} href="#magic">{m.attr}魔法 Lv{m.level}</a>)}
           {lair && <Link className="chip" href={`/maps/${lair.slug}`}>{lair.name}のダンジョンマップ</Link>}</p>
       </header>

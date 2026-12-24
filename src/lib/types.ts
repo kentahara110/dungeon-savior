@@ -32,7 +32,8 @@ export type Item = {
   unobtainable: boolean; equipUnits: string[]; related: number[]; mentions: Mention[]
 }
 export type Spell = {
-  id: string; attr: string; level: number; name: string; mp: string; use: string; kind: string; target: string | null; judge: string | null
+  /** label は、同じ名前の魔法がほかにあるときだけ「（森レベル5）」を添えた名前 */
+  id: string; attr: string; level: number; name: string; label: string; mp: string; use: string; kind: string; target: string | null; judge: string | null
   hit: string | null; power: string | null; effect: string; effectHtml: string; notes: string[]; boost: string | null; units: string[]
 }
 export type Guide = { slug: string; title: string; cat: string; desc: string; dataLink?: string; html: string; toc: { depth: number; id: string; text: string }[] }

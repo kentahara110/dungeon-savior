@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { RichText } from '@/components/RichText'
+import { Toc } from '@/components/Toc'
 import { Crumbs } from '@/components/ui'
 import { guides, OTHER } from '@/lib/data'
 import { pageMeta } from '@/lib/site'
@@ -22,7 +23,7 @@ export default async function Page({ params }: Props) {
       <p className="note">{g.desc}</p>
       {g.dataLink && <p><Link className="chip" href={g.dataLink}>データの一覧を見る</Link></p>}
       <div className={g.toc.length <= 2 ? undefined : g.html.includes('class="stack dense"') ? 'toc-top' : 'with-toc'}>
-        {g.toc.length > 2 && <details className="toc" open><summary>目次</summary><ul>{g.toc.map((h) => <li key={h.id} className={`d${h.depth}`}><a href={`#${encodeURIComponent(h.id)}`}>{h.text}</a></li>)}</ul></details>}
+        {g.toc.length > 2 && <Toc list={g.toc} />}
         <RichText className="prose" html={g.html} />
       </div>
     </>

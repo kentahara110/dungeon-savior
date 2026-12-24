@@ -8,7 +8,7 @@ const FIXED: Record<string, Cell> = {
   '[ ]': { cls: 'door', icon: '扉', label: '扉' }, '[*]': { cls: 'door', icon: '鍵', label: '鍵付きの扉' }, G: { cls: 'boss', icon: 'G', label: 'ガーディアン部隊' },
   '(O)': { cls: 'trap', icon: '穴', label: 'シュート（落とし穴）' }, '(^)': { cls: 'trap', icon: '棘', label: 'ピット（トゲ付きの穴）' }, '(_)': { cls: 'trap', icon: '盥', label: 'たらい' }, '(*)': { cls: 'trap', icon: '爆', label: '爆弾' },
   '(!)': { cls: 'trap', icon: '！', label: 'アラーム' }, '(=)': { cls: 'trap', icon: '跳', label: 'トランポリン' },
-  '[V]': { cls: 'object', icon: '闇', label: 'じゃしんぞう（闇の地形効果）' }, '[W]': { cls: 'object', icon: '光', label: 'めがみぞう（光の地形効果）' }, '[R]': { cls: 'object', icon: '火', label: 'ほのおのさいだん（火の地形効果）' },
+  '[V]': { cls: 'object', icon: '闇', label: 'じゃしんぞう（置物。闇の地形効果）' }, '[W]': { cls: 'object', icon: '光', label: 'めがみぞう（置物。光の地形効果）' }, '[R]': { cls: 'object', icon: '火', label: 'ほのおのさいだん（置物。火の地形効果）' },
 }
 const TRAP: Record<string, [string, string]> = { A: ['矢', '矢'], G: ['毒', 'ガス'], M: ['陣', '魔法陣'], S: ['槍', '槍'] }
 function cell(c: string): Cell {

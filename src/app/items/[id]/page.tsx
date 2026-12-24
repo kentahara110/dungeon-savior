@@ -48,7 +48,7 @@ export default async function Page({ params }: Props) {
       )}
       <Facts rows={[['属性', i.attr ? [...i.attr].every((a) => (ATTRS as readonly string[]).includes(a)) ? <Attrs key="a" list={[...i.attr]} /> : i.attr : '—']]} />
     </>
-  ), boosted.length > 0 && <>増える値は、装備するユニットの成長ランクで変わります。右側は成長ランクごとの増加量です。<Link href="/guide/item-guide#装備の数値は成長率と掛け算される">計算のしくみ</Link></>])
+  ), boosted.length > 0 && <>増える値は、装備するユニットの成長率で変わります。右側は成長率ごとの増加量です。<Link href="/guide/item-guide#装備の数値は成長率と掛け算される">計算のしくみ</Link></>])
   sections.push(['get', '入手方法', (
     <>
       {i.unobtainable && <div className="callout"><b>通常のプレイでは手に入りません。</b><br />ドロップするように直すコードを、<Link href="/guide/cheats">チートコード</Link>のページに載せています。</div>}

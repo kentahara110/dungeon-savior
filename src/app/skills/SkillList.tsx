@@ -6,7 +6,7 @@ import { ATTRS, matches } from '@/lib/format'
 import { useFilters } from '@/lib/useFilters'
 
 export type SkillRow = { unit: string; short: string; name: string; mp: string; target: string | null; pos: string; attr: string | null; hit: string | null; power: string | null; effect: string; hay: string }
-const TARGETS: [string, string][] = [['敵全員', '敵全員'], ['敵1体', '敵1体'], ['敵前', '敵前衛・前列'], ['敵縦', '敵縦列'], ['ランダム', 'ランダム'], ['味方', '味方'], ['自分', '自分']]
+const TARGETS: [string, string][] = [['敵全員', '敵全員'], ['敵1体', '敵1体'], ['敵前列', '敵前列'], ['敵縦', '敵縦列'], ['ランダム', '敵前列ランダム'], ['味方', '味方'], ['自分', '自分']]
 const STEP = 100
 
 export function SkillList({ rows }: { rows: SkillRow[] }) {
@@ -15,7 +15,7 @@ export function SkillList({ rows }: { rows: SkillRow[] }) {
   const [more, setMore] = useState({ key, n: STEP })
   const n = more.key === key ? more.n : STEP
   const list = rows.filter((r) =>
-    matches(r.hay, f.q) && (!f.target || r.target?.includes(f.target)) && (!f.attr || r.attr?.includes(f.attr)) && (!f.pos || r.pos === f.pos))
+    matches(r.hay, f.q) && (!f.target || (f.target === '敵前列' ? r.target === f.target : r.target?.includes(f.target))) && (!f.attr || r.attr?.includes(f.attr)) && (!f.pos || r.pos === f.pos))
   return (
     <>
       {sync}
@@ -23,7 +23,7 @@ export function SkillList({ rows }: { rows: SkillRow[] }) {
         <TextFilter value={f.q} placeholder="技名・ユニット名・効果で絞り込む" onChange={(q) => set({ q })} />
         <Select label="対象" value={f.target} options={TARGETS} onChange={(target) => set({ target })} />
         <Select label="属性" value={f.attr} options={['物理', ...ATTRS]} onChange={(attr) => set({ attr })} />
-        <Select label="位置" value={f.pos} options={[['前衛', '前衛だけ'], ['全', 'どの位置でも']]} onChange={(pos) => set({ pos })} />
+        <Select label="位置" value={f.pos} options={[['前列', '前列だけ'], ['全', 'どの位置でも']]} onChange={(pos) => set({ pos })} />
       </div>
       <Count n={list.length} total={rows.length} unit="件" dirty={dirty} reset={reset} />
       {list.length === 0 ? <p className="empty">条件に合う技がありません。</p> : (
