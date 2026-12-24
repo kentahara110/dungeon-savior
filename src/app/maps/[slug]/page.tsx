@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Title } from '@/components/Dot'
 import { FloorMap, Legend } from '@/components/FloorMap'
 import { Crumbs, Facts, Pager, UnitLink } from '@/components/ui'
 import { maps, unitById } from '@/lib/data'
@@ -19,7 +20,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <Crumbs path={[['マップ', '/maps'], [m.name]]} />
-      <header className="detail-head"><p className="note">{m.type}</p><h1>{m.name}のダンジョンマップ</h1></header>
+      <header className="detail-head"><p className="note">{m.type}</p><Title face={m.master ?? 187}>{m.name}のダンジョンマップ</Title></header>
       <Facts rows={[
         ...m.info.map(([k, v]): [string, React.ReactNode] => [k, k === '主' && m.master ? <Link key="m" href={`/units/${m.master}`}>{v}</Link> : v]),
         ...(m.tavern.length ? [['この種類の酒場だけに出るユニット', <span key="t" className="chips">{m.tavern.map((id) => <UnitLink key={id} u={unitById(id)} />)}</span>] as [string, React.ReactNode]] : []),

@@ -1,3 +1,4 @@
+import { Title } from '@/components/Dot'
 import { Crumbs } from '@/components/ui'
 import { items, unitById, units } from '@/lib/data'
 import { norm } from '@/lib/format'
@@ -16,5 +17,5 @@ export default function Page() {
       drops, eq: i.equipUnits.map(Number), hay: norm([i.inBook ? i.id : '', i.name, i.type, i.effect, i.detail, ...drops, ...i.trades.map((t) => unitById(t).short)].join(' ')),
     }
   })
-  return <><Crumbs path={[['アイテム']]} /><h1>アイテム一覧</h1><ItemList rows={rows} units={units.map((u) => [String(u.no), `${u.id} ${u.short}`])} /></>
+  return <><Crumbs path={[['アイテム']]} /><Title face={86}>アイテム一覧</Title><ItemList rows={rows} units={units.map((u) => [String(u.no), `${u.id} ${u.short}`])} /></>
 }

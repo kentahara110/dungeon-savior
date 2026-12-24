@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Title } from '@/components/Dot'
 import { RichText } from '@/components/RichText'
 import { Toc } from '@/components/Toc'
 import { Crumbs } from '@/components/ui'
-import { guideGroups, guides } from '@/lib/data'
+import { GUIDE_FACE, guideGroups, guides } from '@/lib/data'
 import { pageMeta } from '@/lib/site'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -19,7 +20,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <Crumbs path={[[g.cat, `/guide#${guideGroups.find((x) => x.title === g.cat)!.id}`], [g.title]]} />
-      <h1>{g.title}</h1>
+      <Title face={GUIDE_FACE[g.slug]}>{g.title}</Title>
       <p className="note">{g.desc}</p>
       {g.dataLink && <p><Link className="chip" href={g.dataLink}>データの一覧を見る</Link></p>}
       <div className={g.toc.length <= 2 ? undefined : g.html.includes('class="stack dense"') ? 'toc-top' : 'with-toc'}>

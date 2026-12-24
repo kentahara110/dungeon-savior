@@ -1,5 +1,6 @@
 'use client'
 import Link from 'next/link'
+import { Face } from '@/components/Dot'
 import { Count, Select, TextFilter } from '@/components/Filter'
 import { Attrs, Rank } from '@/components/ui'
 import { ATTRS, matches, RANKS } from '@/lib/format'
@@ -42,7 +43,7 @@ export function UnitList({ rows }: { rows: UnitRow[] }) {
               {list.map((r) => (
                 <tr key={r.id}>
                   <td className="num k" data-l="No">{r.id}</td>
-                  <th scope="row" className="name"><Link href={`/units/${r.id}`} prefetch={false}>{r.short}</Link>{r.title && <small>{r.title}</small>}</th>
+                  <th scope="row" className="name"><Face no={r.id} /><span><Link href={`/units/${r.id}`} prefetch={false}>{r.short}</Link>{r.title && <small>{r.title}</small>}</span></th>
                   <td data-l="種族">{r.race}</td><td data-l="属性"><Attrs list={r.attrs} /></td><td className="c" data-l="ランク">{r.rank}</td>
                   {r.g.map((g, i) => <td key={i} className="c stat" data-l={STATS[i]}><Rank r={g} /></td>)}
                 </tr>

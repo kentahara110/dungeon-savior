@@ -116,7 +116,8 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <Crumbs path={[['ユニット', '/units'], [u.group, `/units?group=${encodeURIComponent(u.group)}`], [u.short]]} />
-      <header className="detail-head">
+      <header className="detail-head with-art">
+        <img className="art" src={`/dot/unit/${u.id}.png`} width={144} height={168} alt={`${u.short}のドット絵`} />
         <p className="note">No.{u.id}{u.title && `　${u.title}`}</p>
         <h1>{u.short}</h1>
         <p className="tags"><Attrs list={u.attrs} /><Link className="chip" href={`/units?race=${encodeURIComponent(u.race)}`}>{u.race}</Link><span className="chip plain">ランク {u.rank}</span>{cannotJoin && <span className="chip plain">{cannotJoin}</span>}

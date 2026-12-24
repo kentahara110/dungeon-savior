@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Title } from '@/components/Dot'
 import { Crumbs } from '@/components/ui'
 import { units } from '@/lib/data'
 import { norm } from '@/lib/format'
@@ -11,5 +12,5 @@ export default function Page() {
     unit: u.id, short: u.short, name: s.name, mp: s.mp, target: s.target, pos: s.pos, attr: s.attr, hit: s.hit, power: s.power, effect: s.effect.replace(/\*\*/g, ''),
     hay: norm(`${s.name} ${u.name} ${s.effect} ${s.target ?? ''}`),
   })))
-  return <><Crumbs path={[['技']]} /><h1>技一覧</h1><p className="note"><Link href="/guide/skill-guide">命中・ダメージの計算</Link></p><SkillList rows={rows} /></>
+  return <><Crumbs path={[['技']]} /><Title face={74}>技一覧</Title><p className="note"><Link href="/guide/skill-guide">命中・ダメージの計算</Link></p><SkillList rows={rows} /></>
 }

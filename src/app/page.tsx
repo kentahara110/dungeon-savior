@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Cut, Face } from '@/components/Dot'
 import { Search } from '@/components/Search'
 import { Updates } from '@/components/Updates'
 import { Attrs, Section } from '@/components/ui'
@@ -11,13 +12,13 @@ export const metadata = pageMeta('/', SITE_NAME, SITE_DESC)
 const RANKING = '/guide/ranking-no-doping'
 export default function Home() {
   const floors = maps.reduce((n, m) => n + m.floors.length, 0)
-  const main: [string, string, string, string][] = [
-    ['/units', 'ユニット一覧', `${units.length}体`, '能力、技、ドロップ、装備、仲間にする方法'],
-    ['/items', 'アイテム一覧', `${items.length}種`, '効果、落とすユニットと確率、宝箱、装備できるユニット'],
-    ['/skills', '技一覧', `${units.reduce((n, u) => n + u.skills.length, 0)}件`, '威力、命中、効果、使うユニット'],
-    ['/spells', '魔法一覧', `${spells.length}種`, '6属性の全魔法と、使えるユニット'],
-    ['/maps', 'ダンジョンマップ', `${floors}フロア`, `${maps.length}マップの全フロア`],
-    ['/guide', '解説・考察', `${guides.length}ページ`, '相性、状態異常、ランキング、計算式'],
+  const main: [string, string, string, string, number][] = [
+    ['/units', 'ユニット一覧', `${units.length}体`, '能力、技、ドロップ、装備、仲間にする方法', 148],
+    ['/items', 'アイテム一覧', `${items.length}種`, '効果、落とすユニットと確率、宝箱、装備できるユニット', 86],
+    ['/skills', '技一覧', `${units.reduce((n, u) => n + u.skills.length, 0)}件`, '威力、命中、効果、使うユニット', 74],
+    ['/spells', '魔法一覧', `${spells.length}種`, '6属性の全魔法と、使えるユニット', 127],
+    ['/maps', 'ダンジョンマップ', `${floors}フロア`, `${maps.length}マップの全フロア`, 187],
+    ['/guide', '解説・考察', `${guides.length}ページ`, '相性、状態異常、ランキング、計算式', 9],
   ]
   const want: [string, string][] = [
     ['/items?get=drop', '敵が落とすアイテム'], ['/items?get=lake', '妖精の湖で手に入るアイテム'], ['/items?get=chest', '宝箱に入っているアイテム'], ['/guide/terrain', '泉、酒場、宝箱などが現れる条件'], ['/guide/tavern', '酒場で仲間になるユニットの条件'], ['/guide/tavern-trade', '酒場で交換したいアイテム'], ['/guide/strongest-party', '最強の部隊の組み合わせ'], ['/guide/ten-battles', '6周目の侵攻部隊を1部隊で全部倒す部隊'],
@@ -33,11 +34,14 @@ export default function Home() {
       })} />}
       <h1><span className="nb">ダンジョンセイバー</span><span className="nb">攻略データベース</span></h1>
       <div className="welcome">
+        <Cut no={12} x={2} />
         <p>ゲームボーイカラーのRPG「<strong>ダンジョンセイバー</strong>」の攻略サイトへようこそ。全ユニット・全アイテムのデータを検索できます。</p>
         <Search variant="hero" />
+        <Cut no={11} x={2} />
       </div>
       <div className="walk"><div className="walkers">
         {([['maryllis', 'マリリス'], ['serge', 'サージ']] as const).map(([file, name]) => <img key={file} src={`/walk/${file}-right-x4.gif`} width={64} height={64} alt={`歩く${name}`} title={name} />)}
+        {[131, 132, 133].map((no) => <Cut key={no} no={no} x={2} className="hop" />)}
       </div></div>
       <Section id="about" title="ダンジョンセイバーとは">
         <p>「ダンジョンセイバー」（DUNGEON SAVIOR）は、2000年8月4日にJ・ウイングから発売された、ゲームボーイカラー用のロールプレイングゲームです。属性や種族の違うユニットを集めて部隊を作り、レベルを上げて戦います。</p>
@@ -45,11 +49,11 @@ export default function Home() {
       </Section>
       <Section id="update" title="更新履歴"><Updates list={updates.slice(0, 5)} /><p><Link href="/updates">これまでの更新をすべて見る</Link></p></Section>
       <Section id="contents" title="コンテンツ">
-        <div className="table-wrap"><table className="contents fit"><tbody>{main.map(([href, name, count, desc]) => <tr key={href}><th scope="row"><Link href={href}>{name}</Link></th><td className="num">{count}</td><td>{desc}</td></tr>)}</tbody></table></div>
+        <div className="table-wrap"><table className="contents fit"><tbody>{main.map(([href, name, count, desc, face]) => <tr key={href}><th scope="row"><Link href={href}><Face no={face} />{name}</Link></th><td className="num">{count}</td><td>{desc}</td></tr>)}</tbody></table></div>
       </Section>
       <Section id="want" title="目的から探す"><ul className="links cols">{want.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul></Section>
       <Section id="ranking" title="最強ユニット TOP10" note={<>レベルアップと装備だけで戦う場合の総合ランキングです（ガーディアンは除く）。<Link href={RANKING}>採点の基準と11位以下</Link></>}>
-        <div className="table-wrap"><table className="fit"><thead><tr><th>順位</th><th>ユニット</th><th>種族</th><th>属性</th></tr></thead><tbody>{top.map(({ u, rank }) => <tr key={u.id}><td className="num">{rank}位</td><th scope="row"><Link href={`/units/${u.id}`}>{u.short}</Link></th><td>{u.race}</td><td><Attrs list={u.attrs} /></td></tr>)}</tbody></table></div>
+        <div className="table-wrap"><table className="fit"><thead><tr><th>順位</th><th>ユニット</th><th>種族</th><th>属性</th></tr></thead><tbody>{top.map(({ u, rank }) => <tr key={u.id}><td className="num">{rank}位</td><th scope="row" className="with-face"><Face no={u.id} /><Link href={`/units/${u.id}`}>{u.short}</Link></th><td>{u.race}</td><td><Attrs list={u.attrs} /></td></tr>)}</tbody></table></div>
       </Section>
       {guideGroups.map(({ id, title, list }) => <Section key={id} id={id} title={title}><dl className="guide-list">{list.map((g) => <div key={g.slug}><dt><Link href={`/guide/${g.slug}`}>{g.title}</Link></dt><dd>{g.desc}</dd></div>)}</dl></Section>)}
       <Section id="maps" title="ダンジョンマップ"><ul className="links cols">{maps.map((m) => <li key={m.slug}><Link href={`/maps/${m.slug}`}>{m.name}</Link>（{m.type}）</li>)}</ul></Section>

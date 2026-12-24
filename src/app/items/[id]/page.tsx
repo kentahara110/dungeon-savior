@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
+import { Title } from '@/components/Dot'
 import { RichText } from '@/components/RichText'
 import { Attrs, BookNotes, Crumbs, Facts, ItemLink, Jump, Mentions, Pager, Rank, Section, UnitLink } from '@/components/ui'
 import { itemByNo, items, unitById } from '@/lib/data'
@@ -83,7 +84,7 @@ export default async function Page({ params }: Props) {
       <Crumbs path={[['アイテム', '/items'], [cat, `/items?cat=${encodeURIComponent(cat)}`], [i.name]]} />
       <header className="detail-head">
         <p className="note">{i.inBook ? `No.${i.id}` : 'No.なし'}</p>
-        <h1>{i.name}</h1>
+        <Title face={86}>{i.name}</Title>
         <p className="tags"><Rank r={i.rarity} /><span className="chip plain">レア度 {i.rarity}</span><Link className="chip" href={`/items?type=${encodeURIComponent(i.type)}`}>{i.type}</Link></p>
       </header>
       <Jump list={sections.map(([id, t]) => [id, t])} />

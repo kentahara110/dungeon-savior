@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Title } from '@/components/Dot'
 import { RichText } from '@/components/RichText'
 import { Attrs, BookNotes, Crumbs, Facts, Pager, Section } from '@/components/ui'
 import { spells, unitById } from '@/lib/data'
@@ -20,7 +21,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <Crumbs path={[['魔法', '/spells'], [`${s.attr}の魔法`, `/spells?attr=${encodeURIComponent(s.attr)}`], [s.label]]} />
-      <header className="detail-head"><p className="note">{s.attr}の魔法 レベル{s.level}</p><h1>{s.label}</h1><p className="tags"><Attrs list={[s.attr]} /><span className="chip plain">MP {s.mp}</span><span className="chip plain">{s.kind}</span></p></header>
+      <header className="detail-head"><p className="note">{s.attr}の魔法 レベル{s.level}</p><Title face={127}>{s.label}</Title><p className="tags"><Attrs list={[s.attr]} /><span className="chip plain">MP {s.mp}</span><span className="chip plain">{s.kind}</span></p></header>
       <Section id="effect" title="効果" note={<Link href="/guide/skill-guide">命中・ダメージの計算</Link>}>
         <p className="effect-main"><RichText inline html={s.effectHtml} /></p>
         <Facts rows={[['使える場所', USE[s.use] ?? s.use], ['対象', s.target], ['判定', s.judge], ['成功率', s.hit], ['倍率', s.power], ['効果が上がる地形の属性', s.boost]]} />

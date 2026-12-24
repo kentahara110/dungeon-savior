@@ -1,3 +1,4 @@
+import { Title } from '@/components/Dot'
 import { Crumbs } from '@/components/ui'
 import { itemByNo, units } from '@/lib/data'
 import { norm } from '@/lib/format'
@@ -15,5 +16,5 @@ export default function Page() {
     ].filter((t) => typeof t === 'string'),
     hay: norm([u.id, u.name, u.race, ...u.skills.map((s) => s.name), ...[...u.drops, ...u.trades].map((d) => (d.item ? itemByNo(d.item).name : ''))].join(' ')),
   }))
-  return <><Crumbs path={[['ユニット']]} /><h1>ユニット一覧</h1><UnitList rows={rows} /></>
+  return <><Crumbs path={[['ユニット']]} /><Title face={148}>ユニット一覧</Title><UnitList rows={rows} /></>
 }
