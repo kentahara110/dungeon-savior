@@ -4,7 +4,7 @@ import { Crumbs } from '@/components/ui'
 import { GUIDE_FACE, guideGroups, guides } from '@/lib/data'
 import { pageMeta } from '@/lib/site'
 
-export const metadata = pageMeta('/guide', '解説・考察', 'ダンジョンセイバーの解説と考察。属性・種族の相性表、状態異常、最強ユニットランキング、酒場ユニットの条件、小技・バグ技、ダメージの計算式。')
+export const metadata = pageMeta('/guide', '解説・考察', 'ダンジョンセイバーの解説と考察。ストーリー、属性・種族の相性表、状態異常、最強ユニットランキング、酒場ユニットの条件、小技・バグ技、ダメージの計算式。')
 /** 名前の似た「最強」のページを、読む人の目的で選べるようにする */
 const PURPOSE: [string, [string, string][]][] = [
   ['普通に遊んでいて、育てるユニットを決めたい', [['ranking-no-doping', 'レベルアップと装備だけで戦う場合の順位']]],

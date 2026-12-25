@@ -143,6 +143,7 @@ button { min-height: 36px; padding: 4px 14px; border: 2px outset var(--hi); back
 .toc { padding: 8px 10px; background: #f3e9c8; border: 2px ridge #d8c993; position: sticky; top: calc(var(--header) + 12px); max-height: calc(100vh - var(--header) - 24px); overflow-y: auto; font-size: .85rem; line-height: 1.5; } .toc ul { list-style: none; margin: 0; padding: 0; } .toc li { padding: 3px 0; } .toc .d3 { padding-left: 1em; } 
 .with-toc .prose { order: -1; } .toc-top .toc { position: static; max-height: none; margin: 16px 0; } .toc-top .toc ul { columns: 260px; } .prose { min-width: 0; } .prose h2 { margin-top: 2.2rem; } .prose h2:first-child { margin-top: 0; } .prose h3 { font-size: 1.08rem; margin-top: 1.7rem; }
 .prose > p, .prose li { max-width: 46em; } .prose ul, .prose ol { padding-left: 1.4em; } .prose table { width: auto; min-width: 100%; }
+.prose .cast { float: right; margin: 0 0 8px 14px; } .prose .cast img { zoom: 2; } .prose :is(h2, h3) { clear: right; } @media (max-width: 640px) { .prose .cast img { zoom: 1.5; } }
 .prose blockquote { margin: 12px 0; padding: 4px 14px; background: var(--sunken); color: var(--muted); }
 code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; } code { background: var(--sunken); padding: 1px 5px; border-radius: 4px; } pre { white-space: pre-wrap; padding: 12px; background: var(--sunken); line-height: 1.4; } pre code { padding: 0; } .language-codes { display: block; columns: 9em; }
 

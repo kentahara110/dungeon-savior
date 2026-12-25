@@ -23,7 +23,7 @@ export default function Home() {
   ]
   const want: [string, string][] = [
     ['/items?get=drop', '敵が落とすアイテム'], ['/items?get=lake', '妖精の湖で手に入るアイテム'], ['/items?get=chest', '宝箱に入っているアイテム'], ['/guide/terrain', '泉、酒場、宝箱などが現れる条件'], ['/guide/tavern', '酒場で仲間になるユニットの条件'], ['/guide/tavern-trade', '酒場で交換したいアイテム'], ['/guide/strongest-party', '最強の部隊の組み合わせ'], ['/guide/ten-battles', '6周目の侵攻部隊を1部隊で全部倒す部隊'],
-    ['/units?trait=magicNull', '魔法を無効化するユニット'], ['/units?trait=physNull', '物理を無効化するユニット'], ['/guide/item-guide', '装備の注意点（無効化100%超え）'],
+    ['/guide/story', 'ストーリーとキャラクターの解説'], ['/units?trait=magicNull', '魔法を無効化するユニット'], ['/units?trait=physNull', '物理を無効化するユニット'], ['/guide/item-guide', '装備の注意点（無効化100%超え）'],
     ['/guide/compatibility', '属性・種族の相性表'], ['/guide/true-specs', '説明と実際の働きが違う技やアイテム'], ['/guide/enemy-level', '周回数や難易度ごとの敵のレベル'], ['/guide/growth-fairies', '能力ランクアップ妖精の効果と使いどき'], ['/guide/class-change', 'クラスチェンジの条件と、専用アイテム'], ['/guide/tips', 'アイテム増殖やランク制限の無視などの小技・バグ技'], ['/guide/cheats', 'チートコード'],
   ]
   const top = units.flatMap((u) => u.mentions.filter((m) => m.kind === 'rank' && m.head === '総合最強ランキング' && m.url.startsWith(`${RANKING}#`)).map((m) => ({ u, rank: m.rank! }))).sort((a, b) => a.rank - b.rank).slice(0, 10)
