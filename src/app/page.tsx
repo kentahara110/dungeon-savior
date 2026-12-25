@@ -19,7 +19,7 @@ export default function Home() {
     ['/skills', '技一覧', `${units.reduce((n, u) => n + u.skills.length, 0)}件`, '威力、命中、効果、使うユニット', '/dot/icon-sword.png', 32],
     ['/spells', '魔法一覧', `${spells.length}種`, '6属性の全魔法と、使えるユニット', '/dot/icon-bubble.png', 32],
     ['/maps', 'ダンジョンマップ', `${floors}フロア`, `${maps.length}マップの全フロア`, '/dot/icon-cave.png', 40],
-    ['/guide', '解説・考察', `${guides.length}ページ`, '相性、状態異常、ランキング、計算式', '/walk/chara3.gif', 32],
+    ['/guide', '解説・考察', `${guides.length}ページ`, '相性、状態異常、ランキング、計算式', '/dot/icon-serge.png', 32],
   ]
   const want: [string, string][] = [
     ['/items?get=drop', '敵が落とすアイテム'], ['/items?get=lake', '妖精の湖で手に入るアイテム'], ['/items?get=chest', '宝箱に入っているアイテム'], ['/guide/terrain', '泉、酒場、宝箱などが現れる条件'], ['/guide/tavern', '酒場で仲間になるユニットの条件'], ['/guide/tavern-trade', '酒場で交換したいアイテム'], ['/guide/strongest-party', '最強の部隊の組み合わせ'], ['/guide/ten-battles', '6周目の侵攻部隊を1部隊で全部倒す部隊'],
@@ -43,7 +43,6 @@ export default function Home() {
       <Walkers />
       <Section id="about" title="ダンジョンセイバーとは">
         <p>「ダンジョンセイバー」（DUNGEON SAVIOR）は、2000年8月4日にJ・ウイングから発売された、ゲームボーイカラー用のロールプレイングゲームです。属性や種族の違うユニットを集めて部隊を作り、レベルを上げて戦います。</p>
-        <p>このサイトでは、{units.length}体のユニットの能力と技、{items.length}種のアイテムの効果と入手方法、{maps.length}マップ・全{floors}フロアの地図を調べられます。</p>
       </Section>
       <Section id="update" title="更新履歴"><Updates list={updates.slice(0, 5)} /><p><Link href="/updates">これまでの更新をすべて見る</Link></p></Section>
       <Section id="contents" title="コンテンツ">
