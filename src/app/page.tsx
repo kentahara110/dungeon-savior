@@ -1,9 +1,9 @@
 import Link from 'next/link'
 import { Cut, Face } from '@/components/Dot'
-import { Followers } from '@/components/Followers'
 import { Search } from '@/components/Search'
 import { Updates } from '@/components/Updates'
 import { Attrs, Section } from '@/components/ui'
+import { Walkers } from '@/components/Walkers'
 import { guideGroups, guides, items, maps, spells, units } from '@/lib/data'
 import { GAME, jsonLd, pageMeta, SITE_DESC, SITE_NAME, SITE_URL } from '@/lib/site'
 import { updates } from '@/lib/updates'
@@ -40,10 +40,7 @@ export default function Home() {
         <Search variant="hero" />
         <Cut no={11} x={2} />
       </div>
-      <div className="walk"><div className="walkers">
-        <Followers />
-        {([['maryllis', 'マリリス'], ['serge', 'サージ']] as const).map(([file, name]) => <img key={file} src={`/walk/${file}-right-x4.gif`} width={64} height={64} alt={`歩く${name}`} title={name} />)}
-      </div></div>
+      <Walkers />
       <Section id="about" title="ダンジョンセイバーとは">
         <p>「ダンジョンセイバー」（DUNGEON SAVIOR）は、2000年8月4日にJ・ウイングから発売された、ゲームボーイカラー用のロールプレイングゲームです。属性や種族の違うユニットを集めて部隊を作り、レベルを上げて戦います。</p>
         <p>このサイトでは、{units.length}体のユニットの能力と技、{items.length}種のアイテムの効果と入手方法、{maps.length}マップ・全{floors}フロアの地図を調べられます。</p>

@@ -20,9 +20,6 @@ export const metadata: Metadata = {
 }
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, colorScheme: 'light', themeColor: '#1c2452' }
 
-/** メニューの見出しの右端で足踏みするキャラクター */
-const Walker = ({ n }: { n: number }) => <img className="dot walker" src={`/walk/chara${n}.gif`} width={32} height={32} alt="" />
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ja" data-scroll-behavior="smooth">
@@ -32,9 +29,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <header className="toolbar"><div className="toolbar-row"><Link className="home" href="/" aria-label={`${SITE_NAME} HOME`}><span className="wide">{SITE_NAME}</span><span className="narrow">HOME</span></Link><Search variant="header" /></div><Nav variant="bar" /></header>
           <div className="frame">
             <aside className="side">
-              <p className="side-title">データベース<Walker n={3} /></p>
+              <p className="side-title">データベース</p>
               <Nav variant="side" />
-              {guideGroups.map(({ id, title, list }, i) => <Fragment key={id}><p className="side-title"><Link href={`/guide#${id}`}>{title}</Link><Walker n={[4, 5, 2][i]} /></p><GuideNav list={[...list.map((g): [string, string] => [`/guide/${g.slug}`, g.title]), ...(id === 'other' ? [['/links', 'リンク集'] as [string, string]] : [])]} /></Fragment>)}
+              {guideGroups.map(({ id, title, list }) => <Fragment key={id}><p className="side-title"><Link href={`/guide#${id}`}>{title}</Link></p><GuideNav list={[...list.map((g): [string, string] => [`/guide/${g.slug}`, g.title]), ...(id === 'other' ? [['/links', 'リンク集'] as [string, string]] : [])]} /></Fragment>)}
               <VisitCount />
             </aside>
             <main id="main">{children}</main>
