@@ -113,7 +113,7 @@ table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .9
 thead th { background: var(--navy2); color: #fff; font-size: .85rem; } thead th a, thead th a:visited { color: inherit; } thead th a:hover { color: #c00000; } tbody th { font-weight: 600; }
 .table-wrap .ta-center, .table-wrap .c { text-align: center; } .table-wrap .ta-right { text-align: right; } .num { font-variant-numeric: tabular-nums; }
 .list td.num, .list td.c, thead .nw { white-space: nowrap; } .list .wide { width: 34%; } .list th small { display: block; font-weight: 400; }
-.table-wrap.table-wrap tbody tr:hover > * { background: var(--accent-bg); } .list .name { min-width: 7.5em; } .list .name a { display: inline-block; padding: 1px 0; }
+.table-wrap.table-wrap tbody tr:hover > * { background: var(--accent-bg); } .list .name { min-width: 7.5em; } .list .name a { display: inline-block; padding: 1px 0; } .list .kind { min-width: 4.4em; } .list .get { min-width: 7.4em; }
 .short { white-space: nowrap; } :is(.stack, .fit) thead th.short { white-space: normal; } .stack thead th.short { min-width: 2.7em; } .prose .stack .name { min-width: 6.2em; } .prose .stack td.mid { min-width: 4.6em; }
 thead .sorted { background: var(--red); }
 .dense { font-size: .84rem; } .table-wrap .dense th, .table-wrap .dense td { padding: 6px 5px; } .dense thead th { font-size: .78rem; line-height: 1.35; } .table-wrap .units td.stat { padding-inline: 2px; }
@@ -198,3 +198,6 @@ h2 { --sit: url(/dot/cut-131.png); padding-right: 44px; background: var(--sit) r
   h1 { min-height: 52px; } .welcome { display: flow-root; padding: 10px; } .welcome > .dot { float: left; margin: 4px 10px 4px 0; } .welcome > .dot:last-child { display: none; } .welcome > .search { clear: both; }
   .art { width: 96px; height: 112px; margin-left: 10px; }
 }
+
+/* アイテム一覧の、バグで落とさないユニット */
+.bug { display: block; } .bug b { color: var(--red); }

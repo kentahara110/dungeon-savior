@@ -28,6 +28,8 @@ export type Item = {
   no: number; id: string; inBook: boolean; name: string; category: string; sub: string | null; type: string; rarity: string
   stats: { hp: number | null; mp: number | null; st: (number | null)[]; df: (number | null)[]; ag: number | null } | null
   attr: string | null; species: string[]; guardians: string[]; effect: string | null; detail: string | null; effectHtml: string | null; detailHtml: string | null; notes: string[]
+  /** 本来は落とすのに、ゲームのバグで落とさないユニット */
+  bugDrops: string[]
   drops: { unit: string; rate: number }[]; trades: string[]; chest: { rank: string; rate: number } | null; lake: boolean
   unobtainable: boolean; equipUnits: string[]; related: number[]; mentions: Mention[]
 }

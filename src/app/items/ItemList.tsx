@@ -5,8 +5,8 @@ import { Rank } from '@/components/ui'
 import { matches, RANKS } from '@/lib/format'
 import { useFilters } from '@/lib/useFilters'
 
-export type ItemRow = { id: string; inBook: boolean; name: string; cat: string; type: string; rarity: string; get: string[]; effect: string; stats: string; drops: string[]; eq: number[]; hay: string }
-const GET: [string, string][] = [['drop', '敵が落とす'], ['chest', '宝箱'], ['lake', '妖精の湖'], ['trade', '酒場で交換'], ['none', '通常は手に入らない']]
+export type ItemRow = { id: string; inBook: boolean; name: string; cat: string; type: string; rarity: string; get: string[]; effect: string; stats: string; drops: string[]; bug: string[]; eq: number[]; hay: string }
+const GET: [string, string][] = [['drop', '敵が落とす'], ['bug', 'バグで敵が落とさない'], ['chest', '宝箱'], ['lake', '妖精の湖'], ['trade', '酒場で交換'], ['none', '通常は手に入らない']]
 
 export function ItemList({ rows, units }: { rows: ItemRow[]; units: [string, string][] }) {
   const { f, set, reset, dirty, sync } = useFilters({ q: '', cat: '', type: '', rarity: '', get: '', eq: '', sort: '' })
@@ -37,10 +37,10 @@ export function ItemList({ rows, units }: { rows: ItemRow[]; units: [string, str
                 <tr key={r.id}>
                   <td className="num k" data-l="No">{r.inBook ? r.id : '—'}</td>
                   <th scope="row" className="name"><Link href={`/items/${r.id}`} prefetch={false}>{r.name}</Link></th>
-                  <td data-l="種類">{r.type}</td><td className="c" data-l="レア"><Rank r={r.rarity} /></td>
+                  <td className="kind" data-l="種類">{r.type}</td><td className="c" data-l="レア"><Rank r={r.rarity} /></td>
                   <td className="wide long" data-l="効果">{r.stats && <span className="num">{r.stats}</span>}{r.stats && r.effect && <br />}{r.effect || (!r.stats && '—')}</td>
-                  <td className="wide long" data-l="落とすユニット">{r.drops.slice(0, 3).join('、') || '—'}{r.drops.length > 3 && ` ほか${r.drops.length - 3}体`}</td>
-                  <td className="long" data-l="そのほか">{GET.filter(([k]) => k !== 'drop' && r.get.includes(k)).map(([, l]) => l).join('、') || '—'}</td>
+                  <td className="wide long" data-l="落とすユニット">{r.drops.slice(0, 3).join('、') || (r.bug.length ? '' : '—')}{r.drops.length > 3 && ` ほか${r.drops.length - 3}体`}{r.bug.length > 0 && <span className="bug">{r.drops.length ? <>本来は{r.bug.join('、')}も落とすが、<b>バグで落とさない</b></> : <><b>バグで落とさない</b><br />本来は{r.bug.join('、')}が落とす</>}</span>}</td>
+                  <td className="long get" data-l="そのほか">{GET.filter(([k]) => k !== 'drop' && k !== 'bug' && r.get.includes(k)).map(([, l]) => l).join('、') || '—'}</td>
                 </tr>
               ))}
             </tbody>

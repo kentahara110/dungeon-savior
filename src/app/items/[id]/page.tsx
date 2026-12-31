@@ -13,6 +13,8 @@ export const dynamicParams = false
 export const generateStaticParams = () => items.map((i) => ({ id: i.id }))
 const dropText = (i: (typeof items)[number]) => {
   const names = i.drops.map((d) => unitById(d.unit).short)
+  const bug = i.bugDrops.map((id) => unitById(id).short).join('、')
+  if (!names.length && bug) return `本来は${bug}が落とすはずですが、ゲームのバグで落としません。ほかの入手方法も載せています。`
   if (!names.length) return '宝箱、妖精の湖、酒場での交換で手に入るか、装備できるユニットも載せています。'
   return `落とすユニットは${names.slice(0, 5).join('、')}${names.length > 5 ? `など${names.length}体` : ''}。確率と、ほかの入手方法も載せています。`
 }
@@ -57,6 +59,12 @@ export default async function Page({ params }: Props) {
         <div className="table-wrap"><table className="fit"><thead><tr><th>No</th><th>ユニット</th><th>種族</th><th>確率</th></tr></thead>
           <tbody>{i.drops.map((d) => { const u = unitById(d.unit); return <tr key={d.unit}><td className="num">{u.id}</td><td><Link href={`/units/${u.id}#drops`}>{u.short}</Link></td><td>{u.race}</td><td><b>{rate(d.rate)}</b></td></tr> })}</tbody></table></div>
       )}
+      {i.bugDrops.length > 0 && <>
+        <h3>バグで落とさないユニット（{i.bugDrops.length}体）</h3>
+        <p>本来ならこのアイテムを落とすはずのユニットです。ゲームのバグのため、何回倒しても落としません。</p>
+        <div className="table-wrap"><table className="fit"><thead><tr><th>No</th><th>ユニット</th><th>種族</th></tr></thead>
+          <tbody>{i.bugDrops.map((id) => { const u = unitById(id); return <tr key={id}><td className="num">{u.id}</td><td><Link href={`/units/${u.id}#drops`}>{u.short}</Link></td><td>{u.race}</td></tr> })}</tbody></table></div>
+      </>}
       <h3>そのほかの入手方法</h3>
       <Facts rows={[
         ['宝箱', i.chest ? <>ランク{i.chest.rank}の宝箱（中身の約{i.chest.rate.toFixed(1)}%）</> : '入っていない'],
