@@ -15,5 +15,6 @@ export const GUIDE_SEO: Record<string, { title?: string; desc?: string }> = {
   ranking: { title: '理論値の最強ユニットランキング' },
   'strongest-party': { title: '最強部隊・おすすめ編成の考察' },
   experience: { title: 'ランク別の取得経験値とレベル上げ' },
+  steal: { title: '盗む技（ぬすみまくり・スリ）の判定と、盗めるアイテム一覧' },
   'growth-fairies': { title: '能力ランクアップ妖精の効果と使いどき' },
 }
