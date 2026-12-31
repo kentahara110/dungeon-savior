@@ -5,10 +5,10 @@ import { Updates } from '@/components/Updates'
 import { Attrs, Section } from '@/components/ui'
 import { Walkers } from '@/components/Walkers'
 import { guideGroups, guides, items, maps, spells, units } from '@/lib/data'
-import { GAME, jsonLd, pageMeta, SITE_DESC, SITE_NAME, SITE_URL } from '@/lib/site'
+import { GAME, HOME_TITLE, jsonLd, pageMeta, SITE_DESC, SITE_NAME, SITE_URL } from '@/lib/site'
 import { updates } from '@/lib/updates'
 
-export const metadata = pageMeta('/', SITE_NAME, SITE_DESC)
+export const metadata = pageMeta('/', HOME_TITLE, SITE_DESC)
 
 const RANKING = '/guide/ranking-no-doping'
 export default function Home() {
@@ -30,7 +30,7 @@ export default function Home() {
   return (
     <>
       {SITE_URL && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
-        '@type': 'WebSite', name: SITE_NAME, alternateName: ['ダンジョンセイバー攻略'], url: `${SITE_URL}/`, inLanguage: 'ja', description: SITE_DESC,
+        '@type': 'WebSite', name: SITE_NAME, alternateName: ['ダンジョンセイバー攻略', 'ダンジョンセイバー'], url: `${SITE_URL}/`, inLanguage: 'ja', description: SITE_DESC,
         about: { '@type': 'VideoGame', name: GAME, alternateName: 'DUNGEON SAVIOR', gamePlatform: 'Game Boy Color', genre: 'ロールプレイングゲーム', datePublished: '2000-08-04', publisher: { '@type': 'Organization', name: 'J・ウイング' } },
       })} />}
       <h1><span className="nb">ダンジョンセイバー</span><span className="nb">攻略データベース</span></h1>

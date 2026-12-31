@@ -1,5 +1,6 @@
 /** 更新履歴。新しいものを上に足す。トップページには先頭の5件、/updates には全部が出る。NEW! は日付から7日のあいだだけ付く */
 export const updates: { date: string; text: string; href?: string }[] = [
+  { date: '2026/12/31', text: '「小技・バグ技」に、ゲームに残っているバグの一覧を追加しました。', href: '/guide/tips#ゲームに残っているバグ' },
   { date: '2026/12/26', text: '部隊のランク制限を無視する編成（バグ技）の手順を、成功しやすいものに書き直しました。失敗する理由も載せています。', href: '/guide/tips#部隊のランク制限を無視する編成（バグ技）' },
   { date: '2026/12/25', text: '「ストーリー」のページを追加しました。世界の歴史と年表、6つの編のあらすじ、キャラクターや組織の関係の解説です。', href: '/guide/story' },
   { date: '2026/12/25', text: 'サイト全体にゲームのドット絵を飾りました。各ユニットのページに、全身の絵も載せています。', href: '/units' },
@@ -38,3 +39,6 @@ export const updates: { date: string; text: string; href?: string }[] = [
   { date: '2026/12/22', text: '小技・バグ技にアイテム増殖の手順を掲載しました。', href: '/guide/tips' },
   { date: '2026/12/22', text: '全228ユニット、全237アイテム、180の魔法、13マップの全フロアを掲載しました。', href: '/units' },
 ]
+
+/** そのページを最後に直した日（YYYY-MM-DD）。更新履歴に載っていないページは undefined。トップと更新履歴は、いちばん新しい日 */
+export const updatedOn = (path: string) => (path === '/' || path === '/updates' ? updates[0] : updates.find((u) => u.href?.split('#')[0] === path))?.date.replaceAll('/', '-')

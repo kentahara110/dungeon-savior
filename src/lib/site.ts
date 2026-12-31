@@ -11,7 +11,9 @@ export const SITE_URL = raw ? new URL(/^https?:\/\//.test(raw) ? raw : `https://
 
 export const GAME = 'ダンジョンセイバー'
 export const SITE_NAME = 'ダンジョンセイバー攻略データベース'
-export const SITE_DESC = 'ゲームボーイカラー「ダンジョンセイバー」（DUNGEON SAVIOR）の攻略サイト。全ユニットと全アイテムのデータ、敵が落とすアイテムと確率、技・魔法の効果、相性表、全ダンジョンマップ、裏技・バグ技を掲載しています。'
+/** トップページのタイトル。機種名でも探せるようにする */
+export const HOME_TITLE = `${SITE_NAME}｜ゲームボーイカラー`
+export const SITE_DESC = 'ゲームボーイカラー「ダンジョンセイバー」（DUNGEON SAVIOR）の攻略サイト。全ユニットと全アイテムのデータ、敵が落とすアイテムと確率、技・魔法の効果、クラスチェンジの条件、相性表、全ダンジョンマップ、裏技・バグ技を掲載しています。'
 export const abs = (path: string) => (SITE_URL ? `${SITE_URL}${path === '/' ? '' : path}` : undefined)
 
 /** 各ページのタイトル・説明・正規URL・SNS用の情報をまとめて作る */
