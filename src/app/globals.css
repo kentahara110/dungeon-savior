@@ -177,7 +177,7 @@ code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .8
 /* ドット絵 */
 .dot, .face, .art { image-rendering: pixelated; }
 .face { display: inline-block; flex: none; width: 40px; height: 40px; vertical-align: middle; background: url(/dot/faces.webp) calc(var(--x) * -40px) calc(var(--y) * -40px); }
-h1 { position: relative; min-height: 58px; padding-right: 64px; align-content: center; } h1 .face { position: absolute; right: 10px; top: calc(50% - 20px); }
+h1 { position: relative; min-height: 58px; align-content: center; }
 /* 6属性の色の玉をつないだ飾り線 */
 h1::after, .parade::before { content: ""; position: absolute; left: 0; height: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='8' shape-rendering='crispEdges'%3E%3Cg%3E%3Cpath fill='%23c23b2a' d='M3 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1z'/%3E%3Cpath fill='%23f0cf5a' d='M15 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1z'/%3E%3Cpath fill='%232f7a3a' d='M27 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1z'/%3E%3Cpath fill='%230f7a80' d='M39 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1z'/%3E%3Cpath fill='%232468bd' d='M51 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1z'/%3E%3Cpath fill='%235d4391' d='M63 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1z'/%3E%3C/g%3E%3Cpath fill='%23fff' opacity='.75' d='M4 2h2v1h-2zM16 2h2v1h-2zM28 2h2v1h-2zM40 2h2v1h-2zM52 2h2v1h-2zM64 2h2v1h-2z'/%3E%3C/svg%3E") repeat-x; }
 h1::after { right: 0; top: calc(100% + 9px); } main h1 { margin-bottom: 26px; }

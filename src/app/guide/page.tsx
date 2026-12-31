@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Title, Face } from '@/components/Dot'
+import { Face } from '@/components/Dot'
 import { Crumbs } from '@/components/ui'
 import { GUIDE_FACE, guideGroups, guides } from '@/lib/data'
 import { pageMeta } from '@/lib/site'
@@ -15,7 +15,7 @@ const PURPOSE: [string, [string, string][]][] = [
 ]
 export default function Page() {
   return (
-    <><Crumbs path={[['解説・考察']]} /><Title face={9}>解説・考察</Title>
+    <><Crumbs path={[['解説・考察']]} /><h1>解説・考察</h1>
       <section id="purpose" className="section"><h2>「最強」のページの選び方</h2>
         <dl className="guide-list">{PURPOSE.map(([who, list]) => <div key={who}><dt>{who}</dt>{list.map(([slug, what]) => <dd key={slug}><Link href={`/guide/${slug}`}>{guides.find((g) => g.slug === slug)!.title}</Link>：{what}</dd>)}</div>)}</dl></section>
       {guideGroups.map(({ id, title, list }) => (

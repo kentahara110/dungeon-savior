@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Title } from '@/components/Dot'
 import { RichText } from '@/components/RichText'
 import type { Guide } from '@/lib/types'
 import { Toc } from '@/components/Toc'
@@ -30,7 +29,7 @@ export default async function Page({ params }: Props) {
         author: { '@type': 'Person', name: 'マリリスのおにいちゃん' }, isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/` }, about: { '@type': 'VideoGame', name: GAME, gamePlatform: 'Game Boy Color' },
       })} />}
       <Crumbs path={[[g.cat, `/guide#${guideGroups.find((x) => x.title === g.cat)!.id}`], [g.title]]} />
-      <Title face={GUIDE_FACE[g.slug]}>{g.title}</Title>
+      <h1>{g.title}</h1>
       <p className="note">{g.desc}</p>
       {g.dataLink && <p><Link className="chip" href={g.dataLink}>データの一覧を見る</Link></p>}
       <div className={g.toc.length <= 2 ? undefined : g.html.includes('class="stack dense"') ? 'toc-top' : 'with-toc'}>
