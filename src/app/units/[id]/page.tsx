@@ -97,10 +97,15 @@ export default async function Page({ params }: Props) {
     [ 'drops', isNpc ? '交換でもらえるアイテム' : 'ドロップアイテム', isNpc ? (
       <div className="table-wrap"><table className="fit"><thead><tr><th>種類</th><th>アイテム</th><th>レア</th></tr></thead>
         <tbody>{u.trades.map((t) => <tr key={t.slot}><td>{t.slot}</td><td>{t.item ? <Link href={`/items/${itemByNo(t.item).id}`}>{itemByNo(t.item).name}</Link> : <>{t.label}<small className="note">（アイテム一覧にない名前です）</small></>}</td><td>{t.item ? <Rank r={itemByNo(t.item).rarity} /> : '—'}</td></tr>)}</tbody></table></div>
-    ) : u.drops.length === 0 ? <p>落とすアイテムはありません。</p> : (
+    ) : <>{u.drops.length === 0 ? <p>落とすアイテムはありません。</p> : (
       <div className="table-wrap"><table className="fit"><thead><tr><th>種類</th><th>アイテム</th><th>レア</th><th>確率</th></tr></thead>
         <tbody>{[...u.drops].sort((a, b) => b.rate - a.rate).map((d) => { const it = itemByNo(d.item); return <tr key={d.item}><td>{d.slot}</td><td><Link href={`/items/${it.id}`}>{it.name}</Link></td><td><Rank r={it.rarity} /></td><td><b>{rate(d.rate)}</b></td></tr> })}</tbody></table></div>
-    ), isNpc ? '酒場でのトレードで手に入ります。敵として倒しても落としません。' : '確率は、敵を1体倒すごとの値です。'],
+    )}{u.bugDrops.length > 0 && <>
+      <h3>バグで落とさないアイテム（{u.bugDrops.length}種）</h3>
+      <p>本来ならこのユニットが落とすはずのアイテムです。ゲームのバグのため、何回倒しても落としません。</p>
+      <div className="table-wrap"><table className="fit"><thead><tr><th>種類</th><th>アイテム</th><th>レア</th></tr></thead>
+        <tbody>{u.bugDrops.map((d) => { const it = itemByNo(d.item); return <tr key={d.item}><td>{d.slot}</td><td><Link href={`/items/${it.id}`}>{it.name}</Link></td><td><Rank r={it.rarity} /></td></tr> })}</tbody></table></div>
+    </>}</>, isNpc ? '酒場でのトレードで手に入ります。敵として倒しても落としません。' : '確率は、敵を1体倒すごとの値です。'],
     ['equip', '装備できるアイテム', u.equip.length === 0 ? <p>装備できるアイテムはありません。</p> : (
       <>{[...equipGroups].map(([c, nos]) => <div key={c}><h3>{c}（{nos.length}種）</h3><div className="chips">{nos.map((no) => <ItemLink key={no} i={itemByNo(no)} />)}</div></div>)}</>
     ), <>武器・兜・鎧・盾・装飾品を1つずつ装備できます。<Link href="/guide/item-guide#装備のしくみ">装備の計算</Link></>],

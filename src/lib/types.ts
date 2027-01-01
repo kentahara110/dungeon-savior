@@ -21,6 +21,8 @@ export type Unit = {
   notes: { on: string; text: string }[]
   hidden: { phys: string | null; magic: string | null; hit: string | null; evade: string | null; air: string | null; ground: string | null } | null
   leaderTrait: string | null; commands: { times: number; units: string[] } | null; commandedBy: { id: string; times: number }[]
+  /** 本来は落とすのに、ゲームのバグで落とさないアイテム */
+  bugDrops: { slot: string; item: number }[]
   skills: Skill[]; drops: UnitDrop[]; trades: { slot: string; label: string; item: number | null }[]; equip: number[]
   tavern: { map: string | null; condition: string; conditionHtml: string } | null
   compat: { atk: Compat; def: Compat; strong: string[]; weak: string[] }
