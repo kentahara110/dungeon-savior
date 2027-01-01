@@ -8,6 +8,8 @@ export type Mention = {
 export type Skill = {
   name: string; mp: string; pos: string; target: string | null; attr: string | null; judge: string | null; hit: string | null
   calc: string | null; power: string | null; effect: string; effectHtml: string
+  /** 使ったときに戦闘画面に出る文章。改行もゲームのとおり */
+  line: string
 }
 export type UnitDrop = { slot: string; item: number; rate: number }
 export type Compat = Record<'◎' | '○' | '△', string[]>

@@ -73,6 +73,7 @@ export default async function Page({ params }: Props) {
               {([['対象', s.target], ['位置', s.pos], ['属性', s.attr], ['命中', s.hit], ['判定', s.judge], ['計算', s.calc], ['倍率', s.power]] as const).map(([k, v]) => v && <li key={k}><span>{k}</span>{v}</li>)}
             </ul>
             <RichText className="effect" html={s.effectHtml} />
+            <div className="say"><span>使ったときのテキスト</span><p>{s.line}</p></div>
           </article>
         ))}
         <details className="how-to"><summary>表の見方</summary>
