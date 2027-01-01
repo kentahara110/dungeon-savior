@@ -30,7 +30,7 @@ export default async function Page({ params }: Props) {
       })} />}
       <Crumbs path={[[g.cat, `/guide#${guideGroups.find((x) => x.title === g.cat)!.id}`], [g.title]]} />
       <h1>{g.title}</h1>
-      <p className="note">{g.desc}</p>
+      <p className="note"><RichText inline html={g.descHtml} /></p>
       {g.dataLink && <p><Link className="chip" href={g.dataLink}>データの一覧を見る</Link></p>}
       <div className={g.toc.length <= 2 ? undefined : g.html.includes('class="stack dense"') ? 'toc-top' : 'with-toc'}>
         {g.toc.length > 2 && <Toc list={g.toc} />}

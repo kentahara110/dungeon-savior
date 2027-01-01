@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { ATTR_KEY } from '@/lib/format'
 import type { Item, Mention, Unit } from '@/lib/types'
 import { abs, jsonLd } from '@/lib/site'
@@ -46,6 +46,11 @@ export function Pager({ prev, next }: { prev?: { href: string; label: string }; 
     </nav>
   )
 }
+/** 種族の名前。その種族で絞り込んだユニット一覧に移る */
+export const RaceLink = ({ r }: { r: string }) => <Link href={`/units?race=${encodeURIComponent(r)}`}>{r}</Link>
+/** 「、」で区切って並べる */
+export const Listed = ({ list }: { list: ReactNode[] }) => <>{list.length ? list.map((x, i) => <Fragment key={i}>{i > 0 && '、'}{x}</Fragment>) : '—'}</>
+
 /** 攻略本と違うところ。目立たないように、ページの最後に畳んで置く */
 export function BookNotes({ list }: { list: ReactNode[] }) {
   if (!list.length) return null
@@ -60,6 +65,8 @@ const summaryCells = (cells: [string, string][]) => {
   return u && u !== cells[0] ? [cells[0], u] : cells.slice(0, 2)
 }
 
+const CellFacts = ({ cells }: { cells: [string, string][] }) => <Facts rows={cells.map(([k, v]) => [k, v && <RichText key={k} inline html={v} />])} />
+
 /** 解説ページのうち、このユニット・アイテムに触れている箇所 */
 export function Mentions({ list }: { list: Mention[] }) {
   const groups = new Map<string, Mention[]>()
@@ -72,10 +79,10 @@ export function Mentions({ list }: { list: Mention[] }) {
           {ms.map((m, i) =>
             m.kind === 'text' ? <RichText key={i} html={m.html!} />
             : m.kind === 'rank' ? (
-              <details key={i}><summary><b>{m.rank}位</b>{m.cells!.filter(([k]) => k === '技').map(([, v]) => `　${v}`)}</summary><Facts rows={m.cells!} /></details>
+              <details key={i}><summary><b>{m.rank}位</b>{m.cells!.filter(([k]) => k === '技').map(([k, v]) => <RichText key={k} inline html={`　${v}`} />)}</summary><CellFacts cells={m.cells!} /></details>
             ) : (
               <details key={i}><summary><RichText inline html={summaryCells(m.cells!).map(([k, v]) => `${k}：${v}`).join('　')} /></summary>
-                <Facts rows={m.cells!.map(([k, v]) => [k, <RichText key={k} inline html={v} />])} />
+                <CellFacts cells={m.cells!} />
               </details>
             ),
           )}

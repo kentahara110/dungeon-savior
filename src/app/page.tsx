@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Cut, Face } from '@/components/Dot'
+import { RichText } from '@/components/RichText'
 import { Search } from '@/components/Search'
 import { Updates } from '@/components/Updates'
 import { Attrs, Section } from '@/components/ui'
@@ -52,7 +53,7 @@ export default function Home() {
       <Section id="ranking" title="最強ユニット TOP10" note={<>レベルアップと装備だけで戦う場合の総合ランキングです（ガーディアンは除く）。<Link href={RANKING}>採点の基準と11位以下</Link></>}>
         <div className="table-wrap"><table className="fit"><thead><tr><th>順位</th><th>ユニット</th><th>種族</th><th>属性</th></tr></thead><tbody>{top.map(({ u, rank }) => <tr key={u.id}><td className="num">{rank}位</td><th scope="row" className="with-face"><Face no={u.id} /><Link href={`/units/${u.id}`}>{u.short}</Link></th><td>{u.race}</td><td><Attrs list={u.attrs} /></td></tr>)}</tbody></table></div>
       </Section>
-      {guideGroups.map(({ id, title, list }) => <Section key={id} id={id} title={title}><dl className="guide-list">{list.map((g) => <div key={g.slug}><dt><Link href={`/guide/${g.slug}`}>{g.title}</Link></dt><dd>{g.desc}</dd></div>)}</dl></Section>)}
+      {guideGroups.map(({ id, title, list }) => <Section key={id} id={id} title={title}><dl className="guide-list">{list.map((g) => <div key={g.slug}><dt><Link href={`/guide/${g.slug}`}>{g.title}</Link></dt><dd><RichText inline html={g.descHtml} /></dd></div>)}</dl></Section>)}
       <Section id="maps" title="ダンジョンマップ"><ul className="links cols">{maps.map((m) => <li key={m.slug}><Link href={`/maps/${m.slug}`}>{m.name}</Link>（{m.type}）</li>)}</ul></Section>
     </>
   )

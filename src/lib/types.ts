@@ -1,7 +1,9 @@
 export type Mention = {
   guide: string; head: string; url: string
   kind: 'rank' | 'row' | 'text'
-  rank?: number; cells?: [string, string][]; html?: string
+  rank?: number
+  /** 値はリンクつきの HTML */
+  cells?: [string, string][]; html?: string
 }
 export type Skill = {
   name: string; mp: string; pos: string; target: string | null; attr: string | null; judge: string | null; hit: string | null
@@ -15,12 +17,12 @@ export type Unit = {
   leader: boolean; physNull: string | null; magicNull: string | null; magicReflect: string | null; attrNull: string[]
   statusImmune: boolean; flying: boolean; aquatic: boolean; hpRegen: string | null; mpRegen: string | null; revive: boolean
   magic: { attr: string; level: number }[]; attrs: string[]
-  /** 攻略本と違うところ。ページの下に小さく載せる */
+  /** 攻略本と違うところ。ページの下に小さく載せる。中身はリンクつきの HTML */
   notes: { on: string; text: string }[]
   hidden: { phys: string | null; magic: string | null; hit: string | null; evade: string | null; air: string | null; ground: string | null } | null
   leaderTrait: string | null; commands: { times: number; units: string[] } | null; commandedBy: { id: string; times: number }[]
   skills: Skill[]; drops: UnitDrop[]; trades: { slot: string; label: string; item: number | null }[]; equip: number[]
-  tavern: { map: string | null; condition: string } | null
+  tavern: { map: string | null; condition: string; conditionHtml: string } | null
   compat: { atk: Compat; def: Compat; strong: string[]; weak: string[] }
   relatedItems: number[]; mentions: Mention[]
 }
@@ -38,6 +40,6 @@ export type Spell = {
   id: string; attr: string; level: number; name: string; label: string; mp: string; use: string; kind: string; target: string | null; judge: string | null
   hit: string | null; power: string | null; effect: string; effectHtml: string; notes: string[]; boost: string | null; units: string[]
 }
-export type Guide = { slug: string; title: string; cat: string; desc: string; dataLink?: string; html: string; toc: { depth: number; id: string; text: string }[] }
+export type Guide = { slug: string; title: string; cat: string; desc: string; descHtml: string; dataLink?: string; html: string; toc: { depth: number; id: string; text: string }[] }
 export type DungeonMap = { slug: string; name: string; type: string; master: string | null; info: [string, string][]; tavern: string[]; floors: { name: string; rows: string[][] }[] }
 export type SearchEntry = { t: string; n: string; u: string; s: string; k?: string }

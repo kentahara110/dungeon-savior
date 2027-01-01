@@ -28,7 +28,7 @@ export default async function Page({ params }: Props) {
       <Section id="units" title={`使えるユニット（${s.units.length}体）`}>
         {s.units.length === 0 ? <p>この魔法を使えるユニットはいません。</p> : <div className="chips">{s.units.map((id) => <Link key={id} className="chip" href={`/units/${id}`} prefetch={false}>{unitById(id).short}</Link>)}</div>}
       </Section>
-      <BookNotes list={s.notes} />
+      <BookNotes list={s.notes.map((n) => <RichText key={n} inline html={n} />)} />
       <Pager prev={nb(spells[at - 1])} next={nb(spells[at + 1])} />
     </>
   )

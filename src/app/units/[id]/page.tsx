@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { RichText } from '@/components/RichText'
-import { Attrs, BookNotes, Crumbs, Facts, ItemLink, Jump, Mentions, Pager, Rank, Section, UnitLink } from '@/components/ui'
+import { Attrs, BookNotes, Crumbs, Facts, ItemLink, Jump, Listed, Mentions, Pager, RaceLink, Rank, Section, UnitLink } from '@/components/ui'
 import { itemByNo, maps, spells, unitById, units } from '@/lib/data'
 import { ATTR_KEY, GROWTH_RANGE, rate } from '@/lib/format'
 import type { Compat } from '@/lib/types'
@@ -17,9 +17,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return u ? pageMeta(`/units/${u.id}`, `${u.name}の能力・技・ドロップ`, `ダンジョンセイバーのユニット「${u.name}」（${u.race}・${u.attrs.join('')}属性・ランク${u.rank}）のデータ。${u.skills.length ? `技は${u.skills.map((s) => s.name).join('、')}。` : ''}${u.drops.length ? 'ドロップアイテムと確率、' : ''}装備できるアイテム、相性も載せています。`) : {}
 }
 
+/** ほかのユニットも使う技。名前から、使うユニットの一覧に移れるようにする */
+const skillCount = new Map<string, number>()
+for (const u of units) for (const s of u.skills) skillCount.set(s.name, (skillCount.get(s.name) ?? 0) + 1)
+const sharedSkill = (name: string) => skillCount.get(name)! > 1
+
 const yes = (b: boolean) => (b ? '○' : '×')
 const CompatList = ({ c }: { c: Compat }) => (
-  <Facts rows={(['◎', '○', '△'] as const).map((m) => [`${m} ${{ '◎': '1.5倍', '○': '1.25倍', '△': '0.75倍' }[m]}`, c[m].join('、') || '—'])} />
+  <Facts rows={(['◎', '○', '△'] as const).map((m) => [`${m} ${{ '◎': '1.5倍', '○': '1.25倍', '△': '0.75倍' }[m]}`, <Listed key={m} list={c[m].map((r) => <RaceLink key={r} r={r} />)} />])} />
 )
 const LIMIT: Record<string, string> = { C: '6体', B: '4体', A: '2体', S: '1体' }
 
@@ -63,7 +68,7 @@ export default async function Page({ params }: Props) {
       <div className="skills">
         {u.skills.map((s) => (
           <article key={s.name} className="skill">
-            <h3>{s.name}<small>MP {s.mp}</small></h3>
+            <h3>{sharedSkill(s.name) ? <Link href={`/skills?q=${encodeURIComponent(s.name)}`}>{s.name}</Link> : s.name}<small>MP {s.mp}</small></h3>
             <ul className="meta">
               {([['対象', s.target], ['位置', s.pos], ['属性', s.attr], ['命中', s.hit], ['判定', s.judge], ['計算', s.calc], ['倍率', s.power]] as const).map(([k, v]) => v && <li key={k}><span>{k}</span>{v}</li>)}
             </ul>
@@ -107,7 +112,7 @@ export default async function Page({ params }: Props) {
       </>
     ), <>有利な属性は1.25倍です。有利な相手は、自分と同じ属性の技で攻撃した場合です。種族の倍率は物理攻撃にかかります。<Link href="/guide/compatibility">相性表の全体</Link></>],
   ]
-  if (u.tavern) sections.splice(0, 0, ['tavern', '仲間にする方法', <Facts key="t" rows={[['出現する酒場', u.tavern.map ?? '出現しない'], ['特殊条件', u.tavern.condition]]} />, <>酒場での出現条件です。<Link href="/guide/tavern">条件の補足</Link></>])
+  if (u.tavern) sections.splice(0, 0, ['tavern', '仲間にする方法', <Facts key="t" rows={[['出現する酒場', u.tavern.map ?? '出現しない'], ['特殊条件', <RichText key="c" inline html={u.tavern.conditionHtml} />]]} />, <>酒場での出現条件です。<Link href="/guide/tavern">条件の補足</Link></>])
   if (u.relatedItems.length) sections.push(['related', '関連するアイテム', <div key="r" className="chips">{u.relatedItems.map((no) => <ItemLink key={no} i={itemByNo(no)} />)}</div>, '説明文にこのユニットが出てくるアイテムです。'])
   if (u.mentions.length) sections.push(['mentions', '解説・ランキングでの登場', <Mentions key="m" list={u.mentions} />])
 
@@ -126,7 +131,7 @@ export default async function Page({ params }: Props) {
       </header>
       <Jump list={sections.map(([id, t]) => [id, t])} />
       {sections.map(([id, title, body, note]) => <Section key={id} id={id} title={title} note={note}>{body}</Section>)}
-      <BookNotes list={u.notes.map((n) => <><b>{n.on}</b>：{n.text}</>)} />
+      <BookNotes list={u.notes.map((n) => <RichText key={n.on} inline html={`<b>${n.on}</b>：${n.text}`} />)} />
       <Pager prev={nb(units[at - 1])} next={nb(units[at + 1])} />
     </>
   )

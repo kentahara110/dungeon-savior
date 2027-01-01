@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { Count, Select, TextFilter } from '@/components/Filter'
+import { RichText } from '@/components/RichText'
 import { ATTRS, matches } from '@/lib/format'
 import { useFilters } from '@/lib/useFilters'
 
@@ -30,8 +31,8 @@ export function SkillList({ rows }: { rows: SkillRow[] }) {
         <div className="table-wrap"><table className="list stack dense">
           <thead><tr><th>技</th><th>ユニット</th><th>MP</th><th>対象</th><th>位置</th><th>属性</th><th>命中</th><th>倍率</th><th>効果</th></tr></thead>
           <tbody>{list.slice(0, n).map((r) => (
-            <tr key={r.unit + r.name}><th scope="row" className="name">{r.name}</th><td data-l="ユニット"><Link href={`/units/${r.unit}#skills`} prefetch={false}>{r.short}</Link></td><td className="num" data-l="MP">{r.mp}</td><td data-l="対象">{r.target ?? '—'}</td><td data-l="位置">{r.pos}</td><td data-l="属性">{r.attr ?? '—'}</td><td className="num" data-l="命中">{r.hit ?? '—'}</td><td className="num" data-l="倍率">{r.power ?? '—'}</td>
-              <td className="wide long" data-l="効果">{r.effect}</td></tr>
+            <tr key={r.unit + r.name}><th scope="row" className="name"><Link href={`/units/${r.unit}#skills`} prefetch={false}>{r.name}</Link></th><td data-l="ユニット"><Link href={`/units/${r.unit}`} prefetch={false}>{r.short}</Link></td><td className="num" data-l="MP">{r.mp}</td><td data-l="対象">{r.target ?? '—'}</td><td data-l="位置">{r.pos}</td><td data-l="属性">{r.attr ?? '—'}</td><td className="num" data-l="命中">{r.hit ?? '—'}</td><td className="num" data-l="倍率">{r.power ?? '—'}</td>
+              <td className="wide long" data-l="効果"><RichText inline html={r.effect} /></td></tr>
           ))}</tbody></table></div>
       )}
       {list.length > n && <button type="button" className="more" onClick={() => setMore({ key, n: n + STEP })}>続きを表示（残り{list.length - n}件）</button>}

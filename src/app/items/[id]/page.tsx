@@ -3,8 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { RichText } from '@/components/RichText'
-import { Attrs, BookNotes, Crumbs, Facts, ItemLink, Jump, Mentions, Pager, Rank, Section, UnitLink } from '@/components/ui'
-import { itemByNo, items, unitById } from '@/lib/data'
+import { Attrs, BookNotes, Crumbs, Facts, ItemLink, Jump, Listed, Mentions, Pager, RaceLink, Rank, Section, UnitLink } from '@/components/ui'
+import { itemByNo, items, unitById, units } from '@/lib/data'
 import { ATTRS, rate, RANKS } from '@/lib/format'
 import { pageMeta } from '@/lib/site'
 
@@ -21,6 +21,13 @@ const dropText = (i: (typeof items)[number]) => {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const i = itemByNo(Number((await params).id))
   return i ? pageMeta(`/items/${i.id}`, `${i.name}の効果・入手方法`, `ダンジョンセイバーのアイテム「${i.name}」（${i.type}・レア度${i.rarity}）の効果と入手方法。${dropText(i)}`) : {}
+}
+
+/** 装備できる種族の欄。種族のほかに、ユニットの名前が入っていることもある */
+const nameOrRace = (n: string) => {
+  if (units.some((u) => u.race === n)) return <RaceLink r={n} />
+  const u = units.find((x) => x.short === n || x.name === n)
+  return u ? <Link href={`/units/${u.id}`}>{n}</Link> : n
 }
 
 export default async function Page({ params }: Props) {
@@ -57,13 +64,13 @@ export default async function Page({ params }: Props) {
       <h3>落とすユニット{i.drops.length > 0 && `（${i.drops.length}体）`}</h3>
       {i.drops.length === 0 ? <p>このアイテムを落とすユニットはいません。</p> : (
         <div className="table-wrap"><table className="fit"><thead><tr><th>No</th><th>ユニット</th><th>種族</th><th>確率</th></tr></thead>
-          <tbody>{i.drops.map((d) => { const u = unitById(d.unit); return <tr key={d.unit}><td className="num">{u.id}</td><td><Link href={`/units/${u.id}#drops`}>{u.short}</Link></td><td>{u.race}</td><td><b>{rate(d.rate)}</b></td></tr> })}</tbody></table></div>
+          <tbody>{i.drops.map((d) => { const u = unitById(d.unit); return <tr key={d.unit}><td className="num">{u.id}</td><td><Link href={`/units/${u.id}#drops`}>{u.short}</Link></td><td><RaceLink r={u.race} /></td><td><b>{rate(d.rate)}</b></td></tr> })}</tbody></table></div>
       )}
       {i.bugDrops.length > 0 && <>
         <h3>バグで落とさないユニット（{i.bugDrops.length}体）</h3>
         <p>本来ならこのアイテムを落とすはずのユニットです。ゲームのバグのため、何回倒しても落としません。</p>
         <div className="table-wrap"><table className="fit"><thead><tr><th>No</th><th>ユニット</th><th>種族</th></tr></thead>
-          <tbody>{i.bugDrops.map((id) => { const u = unitById(id); return <tr key={id}><td className="num">{u.id}</td><td><Link href={`/units/${u.id}#drops`}>{u.short}</Link></td><td>{u.race}</td></tr> })}</tbody></table></div>
+          <tbody>{i.bugDrops.map((id) => { const u = unitById(id); return <tr key={id}><td className="num">{u.id}</td><td><Link href={`/units/${u.id}#drops`}>{u.short}</Link></td><td><RaceLink r={u.race} /></td></tr> })}</tbody></table></div>
       </>}
       <h3>そのほかの入手方法</h3>
       <Facts rows={[
@@ -75,7 +82,7 @@ export default async function Page({ params }: Props) {
   ), <>確率は、敵を1体倒すごとの値です。<Link href="/guide/item-guide#入手方法">入手方法のくわしい説明</Link></>])
   if (equipable) sections.push(['equip', '装備できるユニット', (
     <>
-      <Facts rows={[['種族', i.species.join('、') || '—'], ['ガーディアン', i.guardians.join('、') || '—']]} />
+      <Facts rows={[['種族', <Listed key="s" list={i.species.map(nameOrRace)} />], ['ガーディアン', <Listed key="g" list={i.guardians.map(nameOrRace)} />]]} />
       <details open={i.equipUnits.length <= 40}><summary>装備できる{i.equipUnits.length}体をすべて見る</summary>
         {[...races].map(([r, ids]) => <div key={r}><h3>{r}（{ids.length}体）</h3><div className="chips">{ids.map((id) => <UnitLink key={id} u={unitById(id)} />)}</div></div>)}
       </details>
@@ -96,7 +103,7 @@ export default async function Page({ params }: Props) {
       </header>
       <Jump list={sections.map(([id, t]) => [id, t])} />
       {sections.map(([id, title, body, note]) => <Section key={id} id={id} title={title} note={note}>{body}</Section>)}
-      <BookNotes list={i.inBook ? i.notes : ['攻略本には載っていないアイテムです。']} />
+      <BookNotes list={i.inBook ? i.notes.map((n) => <RichText key={n} inline html={n} />) : ['攻略本には載っていないアイテムです。']} />
       <Pager prev={nb(items[i.no - 2])} next={nb(items[i.no])} />
     </>
   )
