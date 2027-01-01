@@ -25,6 +25,7 @@ export default async function Page({ params }: Props) {
         ...m.info.map(([k, v]): [string, React.ReactNode] => [k, k === '主' && m.master ? <Link key="m" href={`/units/${m.master}`}>{v}</Link> : <RichText key={k} inline html={v} />]),
         ...(m.tavern.length ? [['この種類の酒場だけに出るユニット', <span key="t" className="chips">{m.tavern.map((id) => <UnitLink key={id} u={unitById(id)} />)}</span>] as [string, React.ReactNode]] : []),
       ]} />
+      <p><Link className="chip" href={`/squads/${m.slug}`}>侵攻部隊と守備部隊の顔ぶれを見る</Link></p>
       <Legend cells={new Set(m.floors.flatMap((f) => f.rows.flat()))} />
       <nav className="jump" aria-label="フロア">{m.floors.map((f) => <a key={f.name} href={`#${f.name}`}>{f.name}</a>)}</nav>
       <div className="floors">{m.floors.map((f) => <section key={f.name} id={f.name}><h2>{f.name}</h2><FloorMap rows={f.rows} /></section>)}</div>

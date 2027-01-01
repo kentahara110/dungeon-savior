@@ -201,3 +201,6 @@ h2 { --sit: url(/dot/cut-131.png); padding-right: 44px; background: var(--sit) r
 
 /* アイテム一覧の、バグで落とさないユニット */
 .bug { display: block; } .bug b { color: var(--red); }
+
+/* 敵の部隊。狭い画面では、部隊ごとに前列3枠・後列3枠の並びになる */
+.squads { table-layout: fixed; } .squads thead th:first-child { width: 7.2em; } .squads .face { display: block; margin-bottom: 2px; } .squads .lead { display: table; margin-top: 2px; padding: 0 5px; color: #fff; background: var(--red); font-size: .74rem; }

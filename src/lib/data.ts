@@ -4,13 +4,15 @@ import itemsJson from '../../data/generated/items.json'
 import spellsJson from '../../data/generated/spells.json'
 import guidesJson from '../../data/generated/guides.json'
 import mapsJson from '../../data/generated/maps.json'
-import type { DungeonMap, Guide, Item, Spell, Unit } from './types'
+import squadsJson from '../../data/generated/squads.json'
+import type { DungeonMap, Guide, Item, Spell, SquadStage, Unit } from './types'
 
 export const units = unitsJson as unknown as Unit[]
 export const items = itemsJson as unknown as Item[]
 export const spells = spellsJson as unknown as Spell[]
 export const guides = guidesJson as unknown as Guide[]
 export const maps = mapsJson as unknown as DungeonMap[]
+export const squadStages = squadsJson as unknown as SquadStage[]
 
 const unitMap = new Map(units.map((u) => [u.id, u]))
 const itemMap = new Map(items.map((i) => [i.no, i]))

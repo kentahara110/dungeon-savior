@@ -44,4 +44,8 @@ export type Spell = {
 }
 export type Guide = { slug: string; title: string; cat: string; desc: string; descHtml: string; dataLink?: string; html: string; toc: { depth: number; id: string; text: string }[] }
 export type DungeonMap = { slug: string; name: string; type: string; master: string | null; info: [string, string][]; tavern: string[]; floors: { name: string; rows: string[][] }[] }
+/** 敵の部隊。units は前列1〜3、後列1〜3のユニットの id。leader はその中の何番目か。no は 1〜10 が侵攻、11〜19 が守備、20 がガーディアン部隊 */
+export type Squad = { no: number; leader: number; units: (string | null)[] }
+/** laps は1周目・2周目・3周目以降。どの周回でも同じ顔ぶれなら1つだけ */
+export type SquadStage = { slug: string; name: string; type: string; master: string | null; face: string; map: string | null; laps: Squad[][] }
 export type SearchEntry = { t: string; n: string; u: string; s: string; k?: string }

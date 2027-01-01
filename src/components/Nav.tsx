@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-export const NAV: [string, string][] = [['/units', 'ユニット'], ['/items', 'アイテム'], ['/skills', '技'], ['/spells', '魔法'], ['/maps', 'マップ'], ['/guide', '解説・考察']]
+export const NAV: [string, string][] = [['/units', 'ユニット'], ['/items', 'アイテム'], ['/skills', '技'], ['/spells', '魔法'], ['/maps', 'マップ'], ['/squads', '敵部隊'], ['/guide', '解説・考察']]
 
 /** variant="side" は左のメニュー、"bar" はスマートフォンで上に出す横並びのメニュー */
 export function Nav({ variant }: { variant: 'side' | 'bar' }) {

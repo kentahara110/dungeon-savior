@@ -5,7 +5,7 @@ import { Search } from '@/components/Search'
 import { Updates } from '@/components/Updates'
 import { Attrs, Section } from '@/components/ui'
 import { Walkers } from '@/components/Walkers'
-import { guideGroups, guides, items, maps, spells, units } from '@/lib/data'
+import { guideGroups, guides, items, maps, spells, squadStages, units } from '@/lib/data'
 import { GAME, HOME_TITLE, jsonLd, pageMeta, SITE_DESC, SITE_NAME, SITE_URL } from '@/lib/site'
 import { updates } from '@/lib/updates'
 
@@ -20,12 +20,13 @@ export default function Home() {
     ['/skills', '技一覧', `${units.reduce((n, u) => n + u.skills.length, 0)}件`, '威力、命中、効果、使うユニット', '/dot/icon-sword.png', 32],
     ['/spells', '魔法一覧', `${spells.length}種`, '6属性の全魔法と、使えるユニット', '/dot/icon-bubble.png', 32],
     ['/maps', 'ダンジョンマップ', `${floors}フロア`, `${maps.length}マップの全フロア`, '/dot/icon-cave.png', 40],
+    ['/squads', '敵の部隊', `${squadStages.length}ステージ`, '1〜3周目の侵攻部隊と守備部隊の顔ぶれ', '/dot/cut-116.png', 32],
     ['/guide', '解説・考察', `${guides.length}ページ`, '相性、状態異常、ランキング、計算式', '/dot/icon-serge.png', 32],
   ]
   const want: [string, string][] = [
     ['/items?get=drop', '敵が落とすアイテム'], ['/items?get=lake', '妖精の湖で手に入るアイテム'], ['/items?get=chest', '宝箱に入っているアイテム'], ['/guide/terrain', '泉、酒場、宝箱などが現れる条件'], ['/guide/tavern', '酒場で仲間になるユニットの条件'], ['/guide/tavern-trade', '酒場で交換したいアイテム'], ['/guide/strongest-party', '最強の部隊の組み合わせ'], ['/guide/ten-battles', '6周目の侵攻部隊を1部隊で全部倒す部隊'],
     ['/guide/story', 'ストーリーとキャラクターの解説'], ['/units?trait=magicNull', '魔法を無効化するユニット'], ['/units?trait=physNull', '物理を無効化するユニット'], ['/guide/item-guide', '装備の注意点（無効化100%超え）'],
-    ['/guide/compatibility', '属性・種族の相性表'], ['/guide/true-specs', '説明と実際の働きが違う技やアイテム'], ['/guide/enemy-level', '周回数や難易度ごとの敵のレベル'], ['/guide/experience', 'ランクごとの、もらえる経験値の違い'], ['/guide/steal', '盗む技の命中率と、盗めるアイテム'], ['/guide/growth-fairies', '能力ランクアップ妖精の効果と使いどき'], ['/guide/class-change', 'クラスチェンジの条件と、専用アイテム'], ['/guide/tips', 'アイテム増殖やランク制限の無視などの小技・バグ技'], ['/guide/cheats', 'チートコード'],
+    ['/guide/compatibility', '属性・種族の相性表'], ['/guide/true-specs', '説明と実際の働きが違う技やアイテム'], ['/squads', '敵の侵攻部隊と守備部隊の顔ぶれ'], ['/guide/enemy-level', '周回数や難易度ごとの敵のレベル'], ['/guide/experience', 'ランクごとの、もらえる経験値の違い'], ['/guide/steal', '盗む技の命中率と、盗めるアイテム'], ['/guide/growth-fairies', '能力ランクアップ妖精の効果と使いどき'], ['/guide/class-change', 'クラスチェンジの条件と、専用アイテム'], ['/guide/tips', 'アイテム増殖やランク制限の無視などの小技・バグ技'], ['/guide/cheats', 'チートコード'],
   ]
   const top = units.flatMap((u) => u.mentions.filter((m) => m.kind === 'rank' && m.head === '総合最強ランキング' && m.url.startsWith(`${RANKING}#`)).map((m) => ({ u, rank: m.rank! }))).sort((a, b) => a.rank - b.rank).slice(0, 10)
   return (
