@@ -23,6 +23,13 @@ for (const u of units) for (const s of u.skills) skillCount.set(s.name, (skillCo
 const sharedSkill = (name: string) => skillCount.get(name)! > 1
 
 const yes = (b: boolean) => (b ? '○' : '×')
+const SkillLink = ({ name }: { name: string }) => <Link href={`/skills?q=${encodeURIComponent(name)}`}>{name}</Link>
+const SpellLink = ({ name }: { name: string }) => <Link href={`/spells/${spells.find((s) => s.name === name)!.id}`}>{name}</Link>
+/** ゲームは状態異常無効と即死無効を同じしるしで判定する（元ROM B8:74D6 など）。種族を見る即死と、約2%の即死（B7:7B2A）だけは、このしるしを見ない */
+const PIERCE: Record<string, () => ReactNode> = {
+  不死: () => <>不死のユニットを倒す魔法（<SpellLink name="バリーアンデッド" />、<SpellLink name="レクイエム" />）と、</>,
+  魔法生物: () => <>魔法生物を倒す技（<SkillLink name="クラッシュ" />）と、</>,
+}
 const CompatList = ({ c }: { c: Compat }) => (
   <Facts rows={(['◎', '○', '△'] as const).map((m) => [`${m} ${{ '◎': '1.5倍', '○': '1.25倍', '△': '0.75倍' }[m]}`, <Listed key={m} list={c[m].map((r) => <RaceLink key={r} r={r} />)} />])} />
 )
@@ -47,10 +54,11 @@ export default async function Page({ params }: Props) {
         <div className="stats">{stats.map(([k, v]) => <div key={k}><span>{k}</span><Rank r={v} /><small>+{GROWTH_RANGE[v]}</small></div>)}</div>
         <Facts rows={[
           ['リーダー', yes(u.leader)], ['物理無効', u.physNull], ['魔法無効', u.magicNull], ['魔法反射', u.magicReflect],
-          ['無効にする属性', u.attrNull.length ? <Attrs key="a" list={u.attrNull} /> : '—'], ['状態異常無効', yes(u.statusImmune)], ['飛行', yes(u.flying)], ['水中', yes(u.aquatic)],
+          ['無効にする属性', u.attrNull.length ? <Attrs key="a" list={u.attrNull} /> : '—'], ['状態異常無効', yes(u.statusImmune)], ['即死無効', yes(u.statusImmune)], ['飛行', yes(u.flying)], ['水中', yes(u.aquatic)],
           ['HP回復（毎ターン）', u.hpRegen], ['MP回復（毎ターン）', u.mpRegen], ['復活', yes(u.revive)],
           ['部隊に入れられる数', cannotJoin ? `—（${cannotJoin}）` : LIMIT[u.rank]],
         ]} />
+        {u.statusImmune && <p className="note">即死無効でも、{PIERCE[u.race]?.()}<SkillLink name="ディスカード" />と<SkillLink name="トランプマジック" />の約2%の即死は受けます。</p>}
       </>
     ), <>英字はレベルアップ時の成長率、その下は1レベルごとの上昇値です。<Link href="/guide/unit-guide">くわしい見方</Link></>],
     ['hidden', '隠し能力・リーダー特性', (
