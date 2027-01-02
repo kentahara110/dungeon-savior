@@ -6,18 +6,18 @@ import { Attrs, Rank } from '@/components/ui'
 import { ATTRS, matches, RANKS } from '@/lib/format'
 import { useFilters } from '@/lib/useFilters'
 
-export type UnitRow = { id: string; short: string; title: string | null; race: string; group: string; rank: string; attrs: string[]; g: string[]; traits: string[]; hay: string }
+export type UnitRow = { id: string; short: string; title: string | null; race: string; group: string; rank: string; attrs: string[]; attrNull: string[]; g: string[]; traits: string[]; hay: string }
 const STATS = ['HP', 'MP', 'ST物', 'ST魔', 'ST特', 'DF物', 'DF魔', 'DF特', 'AG']
 const TRAITS: [string, string][] = [
-  ['physNull', '物理無効'], ['magicNull', '魔法無効'], ['magicReflect', '魔法反射'], ['statusImmune', '状態異常無効'], ['flying', '飛行'], ['aquatic', '水中'],
+  ['physNull', '物理無効'], ['magicNull', '魔法無効'], ['magicReflect', '魔法反射'], ['statusImmune', '状態異常無効・即死無効'], ['flying', '飛行'], ['aquatic', '水中'],
   ['hpRegen', 'HP回復'], ['mpRegen', 'MP回復'], ['revive', '復活'], ['leader', 'リーダー可'],
 ]
 
 export function UnitList({ rows }: { rows: UnitRow[] }) {
-  const { f, set, reset, dirty, sync } = useFilters({ q: '', group: '', race: '', attr: '', rank: '', trait: '', sort: '' })
+  const { f, set, reset, dirty, sync } = useFilters({ q: '', group: '', race: '', attr: '', attrNull: '', rank: '', trait: '', sort: '' })
   const uniq = (k: 'group' | 'race') => [...new Set(rows.map((r) => r[k]))]
   const list = rows.filter((r) =>
-    matches(r.hay, f.q) && (!f.group || r.group === f.group) && (!f.race || r.race === f.race) && (!f.attr || r.attrs.includes(f.attr)) && (!f.rank || r.rank === f.rank) && (!f.trait || r.traits.includes(f.trait)))
+    matches(r.hay, f.q) && (!f.group || r.group === f.group) && (!f.race || r.race === f.race) && (!f.attr || r.attrs.includes(f.attr)) && (!f.attrNull || r.attrNull.includes(f.attrNull)) && (!f.rank || r.rank === f.rank) && (!f.trait || r.traits.includes(f.trait)))
   const col = STATS.indexOf(f.sort)
   if (col >= 0) list.sort((a, b) => RANKS.indexOf(b.g[col]) - RANKS.indexOf(a.g[col]) || a.id.localeCompare(b.id))
   return (
@@ -28,6 +28,7 @@ export function UnitList({ rows }: { rows: UnitRow[] }) {
         <Select label="系統" value={f.group} options={uniq('group').map((g): [string, string] => [g, g === 'その他' ? 'その他（酒場・ボス）' : g])} onChange={(group) => set({ group })} />
         <Select label="種族" value={f.race} options={uniq('race')} onChange={(race) => set({ race })} />
         <Select label="属性" value={f.attr} options={[...ATTRS]} onChange={(attr) => set({ attr })} />
+        <Select label="無効にする属性" value={f.attrNull} options={[...ATTRS]} onChange={(attrNull) => set({ attrNull })} />
         <Select label="ランク" value={f.rank} options={['C', 'B', 'A', 'S']} onChange={(rank) => set({ rank })} />
         <Select label="特性" value={f.trait} options={TRAITS} onChange={(trait) => set({ trait })} />
         <label className="field"><span>並び順</span>

@@ -7,7 +7,7 @@ import { pageMeta } from '@/lib/site'
 export const metadata = pageMeta('/units', 'ユニット一覧', 'ダンジョンセイバーの全228ユニットの一覧。種族、属性、ランク、成長率で絞り込みと並べ替えができます。各ページに技、ドロップアイテム、装備、仲間にする方法を載せています。')
 export default function Page() {
   const rows: UnitRow[] = units.map((u) => ({
-    id: u.id, short: u.short, title: u.title, race: u.race, group: u.group, rank: u.rank, attrs: u.attrs,
+    id: u.id, short: u.short, title: u.title, race: u.race, group: u.group, rank: u.rank, attrs: u.attrs, attrNull: u.attrNull,
     g: [u.growth.hp, u.growth.mp, ...u.growth.st, ...u.growth.df, u.growth.ag],
     traits: [
       u.leader && 'leader', u.physNull && 'physNull', u.magicNull && 'magicNull', u.magicReflect && 'magicReflect', u.statusImmune && 'statusImmune',
